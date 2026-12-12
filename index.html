@@ -1,176 +1,677 @@
+
 <!DOCTYPE html>
 <html lang="th">
 <head>
-  <base target="_top">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f1e6">
+  <title>Christmas Booth | M.4/3</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Itim&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
   <style>
-    :root{--red:#b83d43;--green:#27634d;--cream:#fffaf0;--ink:#35443b;--gold:#d9aa55}
-    *{box-sizing:border-box}
-    body{margin:0;font-family:'Prompt',sans-serif;background:linear-gradient(145deg,#fff8ec,#f2f7ed);color:var(--ink)}
-    .wrap{max-width:980px;margin:auto;padding:22px 16px 50px}
-    .hero{position:relative;overflow:hidden;text-align:center;background:var(--green);color:#fffaf0;border-radius:28px;padding:34px 18px 30px;box-shadow:0 12px 30px #244b3420}
-    .hero:before,.hero:after{content:"✦  ❄  ✦  ❄  ✦";position:absolute;color:#ffffff40;font-size:22px;letter-spacing:8px}
-    .hero:before{top:12px;left:10px}.hero:after{bottom:12px;right:10px}
-    .eyebrow{font-size:13px;letter-spacing:2px;color:#f6dca9}
-    h1{font-size:clamp(27px,6vw,43px);line-height:1.2;margin:9px 0}
-    .hero p{margin:8px 0 0;font-size:14px;color:#e8f0e7}
-    .ribbon{display:inline-block;background:#fff2d8;color:#8e353b;border-radius:999px;padding:7px 15px;font-size:12px;font-weight:600;margin-top:16px}
-    .panel{background:#fffefa;border:1px solid #eee5d5;border-radius:22px;padding:22px;margin-top:18px;box-shadow:0 7px 20px #4b3b1c0b}
-    h2{font-size:20px;margin:0 0 14px;color:var(--green)}
-    label{display:block;font-size:14px;font-weight:500;margin-bottom:8px}
-    select{width:100%;padding:14px;border:1.5px solid #e5d9c6;border-radius:13px;background:#fffdf8;font:inherit;color:var(--ink);outline:none}
-    select:focus{border-color:var(--green)}
-    .hint{font-size:12px;color:#8a8c80;margin:8px 0 0}
-    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:12px}
-    .dept{border:1.5px solid #e9e1d3;border-radius:17px;padding:15px;background:#fffefa;cursor:pointer;transition:.15s;position:relative}
-    .dept:hover{border-color:#b7cbb8;transform:translateY(-1px)}
-    .dept.selected{border:2px solid var(--green);background:#f0f7ef}
-    .dept.full{opacity:.52;background:#f3f1ec;cursor:not-allowed}
-    .dept input{position:absolute;opacity:0}
-    .dept-title{font-size:14px;font-weight:600;line-height:1.5;display:flex;gap:8px;align-items:flex-start}
-    .emoji{font-size:22px}
-    .countline{display:flex;justify-content:space-between;align-items:center;font-size:12px;margin:12px 0 7px;color:#72796f}
-    .bar{height:8px;border-radius:99px;background:#eee9df;overflow:hidden}
-    .fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#70a47c,#27634d)}
-    .full .fill{background:#b83d43}
-    .tag{font-size:11px;border-radius:999px;padding:3px 8px;background:#edf4e9;color:#27634d}
-    .full .tag{background:#f8e7e4;color:#a13b3b}
-    .submit{width:100%;border:0;border-radius:15px;background:var(--red);color:white;padding:15px;font:600 16px 'Prompt';margin-top:18px;cursor:pointer;box-shadow:0 5px 0 #8e3037}
-    .submit:disabled{opacity:.55;cursor:wait}
-    .notice{display:none;margin-top:14px;padding:13px;border-radius:13px;font-size:14px}
-    .notice.ok{display:block;background:#eaf5e9;color:#245d3b}.notice.err{display:block;background:#faeae7;color:#963c37}
-    .summary-head{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
-    .total{font-size:13px;background:#fff2d8;color:#8e5d20;padding:6px 11px;border-radius:99px}
-    .members{margin:10px 0 0;padding-left:22px;font-size:13px;color:#566257;line-height:1.9}
-    .empty{font-size:12px;color:#a09b90;font-style:italic}
-    .foot{text-align:center;color:#8d9186;font-size:12px;padding:22px 5px}
-    .loading{text-align:center;padding:25px;color:#7c887b}
-    @media(max-width:520px){.wrap{padding:13px 11px 35px}.panel{padding:17px}.hero{border-radius:22px;padding:31px 14px}}
+    :root {
+      --cream: #f7f1e6;
+      --paper: #fffdf7;
+      --green: #536b52;
+      --green-light: #e8eee1;
+      --red: #b65c55;
+      --red-light: #f5e6df;
+      --brown: #685747;
+      --muted: #9a8d7c;
+      --line: #e9dfd0;
+      --yellow: #e6c77d;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background-color: var(--cream);
+      background-image: radial-gradient(#d7c9b4 0.7px, transparent 0.7px);
+      background-size: 19px 19px;
+      color: var(--brown);
+      font-family: 'Prompt', sans-serif;
+    }
+
+    button, select { font: inherit; }
+
+    .wrap {
+      max-width: 850px;
+      margin: auto;
+      padding: 28px 17px 45px;
+    }
+
+    /* HERO */
+
+    .hero {
+      background: var(--green);
+      color: var(--paper);
+      padding: 38px 20px 32px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      border-radius: 7px 30px 7px 30px;
+      box-shadow: 5px 6px 0 #d8c9b4;
+    }
+
+    .hero::before {
+      content: "✳";
+      position: absolute;
+      top: 13px;
+      left: 20px;
+      font-size: 32px;
+      color: #dce5cf;
+      transform: rotate(-15deg);
+    }
+
+    .hero::after {
+      content: "✳";
+      position: absolute;
+      right: 22px;
+      bottom: 8px;
+      font-size: 35px;
+      color: #e5d09a;
+      transform: rotate(15deg);
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: #e7d8ae;
+    }
+
+    h1 {
+      font-family: 'Itim', cursive;
+      font-size: clamp(42px, 9vw, 65px);
+      line-height: 1.1;
+      font-weight: 400;
+      margin: 13px 0 7px;
+    }
+
+    .hero-sub {
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    .hero p {
+      font-size: 12px;
+      color: #e0e8da;
+      margin: 8px 0 0;
+    }
+
+    .ribbon {
+      display: inline-block;
+      margin-top: 19px;
+      padding: 7px 17px;
+      background: #f1dfb7;
+      color: #77583c;
+      font-size: 12px;
+      border-radius: 3px 14px 3px 14px;
+      transform: rotate(-1deg);
+    }
+
+    .decoration {
+      margin: 18px auto 0;
+      text-align: center;
+      color: var(--red);
+      letter-spacing: 10px;
+      font-size: 18px;
+    }
+
+    /* SECTION */
+
+    .panel {
+      margin-top: 25px;
+      padding: 23px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 5px 20px 5px 20px;
+      box-shadow: 3px 4px 0 #e7dccb;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin-bottom: 19px;
+    }
+
+    .section-number {
+      font-family: 'Itim', cursive;
+      color: var(--red);
+      font-size: 27px;
+    }
+
+    h2 {
+      margin: 0;
+      color: var(--green);
+      font-family: 'Itim', cursive;
+      font-size: 25px;
+      font-weight: 400;
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 9px;
+    }
+
+    select {
+      width: 100%;
+      padding: 13px 15px;
+      background: #fffdf8;
+      color: var(--brown);
+      border: 1px solid #d9cebd;
+      border-radius: 5px 12px 5px 12px;
+      outline: none;
+    }
+
+    select:focus {
+      border-color: var(--green);
+    }
+
+    .hint {
+      color: var(--muted);
+      font-size: 11px;
+      margin: 9px 0 0;
+    }
+
+    /* DEPARTMENTS */
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .dept {
+      position: relative;
+      background: #fffdf8;
+      border: 1px solid var(--line);
+      border-radius: 5px 16px 5px 16px;
+      padding: 15px;
+      cursor: pointer;
+      transition: .18s ease;
+      min-width: 0;
+    }
+
+    .dept:hover:not(.full) {
+      border-color: var(--green);
+      transform: translateY(-2px);
+    }
+
+    .dept.selected {
+      background: var(--green-light);
+      border: 2px solid var(--green);
+      padding: 14px;
+    }
+
+    .dept.full {
+      background: #f0eeea;
+      opacity: .65;
+      cursor: not-allowed;
+    }
+
+    .dept-title {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      color: var(--brown);
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.6;
+    }
+
+    .emoji {
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .countline {
+      display: flex;
+      justify-content: space-between;
+      gap: 5px;
+      align-items: center;
+      margin: 14px 0 8px;
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    .tag {
+      padding: 3px 7px;
+      border-radius: 3px 9px 3px 9px;
+      background: var(--green-light);
+      color: var(--green);
+      white-space: nowrap;
+    }
+
+    .full .tag {
+      background: var(--red-light);
+      color: var(--red);
+    }
+
+    .bar {
+      height: 5px;
+      background: #eee8dc;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .fill {
+      height: 100%;
+      background: var(--green);
+      border-radius: 10px;
+      transition: width .3s;
+    }
+
+    .full .fill { background: var(--red); }
+
+    .selected-mark {
+      display: none;
+      color: var(--green);
+      font-size: 11px;
+      margin-top: 9px;
+      font-weight: 600;
+    }
+
+    .selected .selected-mark { display: block; }
+
+    /* BUTTON */
+
+    .submit {
+      width: 100%;
+      margin-top: 21px;
+      padding: 15px;
+      border: none;
+      border-radius: 5px 15px 5px 15px;
+      background: var(--red);
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #91453f;
+      transition: .15s;
+    }
+
+    .submit:active {
+      transform: translateY(3px);
+      box-shadow: none;
+    }
+
+    .submit:disabled {
+      opacity: .6;
+      cursor: wait;
+    }
+
+    .notice {
+      display: none;
+      padding: 12px;
+      margin-top: 15px;
+      border-radius: 5px 12px 5px 12px;
+      font-size: 13px;
+    }
+
+    .notice.ok {
+      display: block;
+      background: var(--green-light);
+      color: var(--green);
+    }
+
+    .notice.err {
+      display: block;
+      background: var(--red-light);
+      color: var(--red);
+    }
+
+    /* SUMMARY */
+
+    .summary-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .total {
+      font-size: 11px;
+      background: #f3e9d5;
+      color: #856b43;
+      padding: 7px 11px;
+      border-radius: 3px 10px 3px 10px;
+    }
+
+    .summary-item {
+      padding: 15px 0;
+      border-bottom: 1px dashed var(--line);
+    }
+
+    .summary-item:last-child { border-bottom: none; }
+
+    .summary-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--green);
+    }
+
+    .members {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      padding: 0;
+      margin: 11px 0 0;
+      list-style: none;
+    }
+
+    .members li {
+      background: #f3eee4;
+      color: #76634f;
+      padding: 6px 11px;
+      border-radius: 3px 10px 3px 10px;
+      font-size: 11px;
+    }
+
+    .empty {
+      font-size: 11px;
+      color: #aaa092;
+      font-style: italic;
+      margin: 10px 0 0;
+    }
+
+    .loading {
+      text-align: center;
+      padding: 25px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .foot {
+      text-align: center;
+      padding: 30px 5px 5px;
+      font-family: 'Itim', cursive;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    @media(max-width: 520px) {
+      .wrap { padding: 15px 12px 35px; }
+      .hero { padding: 35px 14px 29px; }
+      .panel { padding: 18px 15px; margin-top: 20px; }
+      .grid { grid-template-columns: 1fr; gap: 10px; }
+      .dept { padding: 14px; }
+      h2 { font-size: 23px; }
+    }
   </style>
 </head>
+
 <body>
-<div class="wrap">
-  <header class="hero">
-    <div class="eyebrow">MERRY CHRISTMAS · CLASS ACTIVITY</div>
-    <h1>🎄 Christmas Booth</h1>
-    <div style="font-size:19px;font-weight:600">แบ่งฝ่ายจัดซุ้มขายอาหาร</div>
-    <p>ห้อง ม.4/3 · เลือกฝ่ายที่อยากช่วย แล้วมาเป็นทีมเดียวกันนะ!</p>
-    <div class="ribbon">✨ เลือกได้คนละ 1 ฝ่ายเท่านั้น ✨</div>
-  </header>
+  <main class="wrap">
 
-  <section class="panel">
-    <h2>🧑‍🎄 ลงทะเบียนเลือกฝ่าย</h2>
-    <label for="student">1. เลือกชื่อ-นามสกุลของตัวเอง</label>
-    <select id="student"><option value="">— แตะเพื่อเลือกชื่อ —</option></select>
-    <p class="hint">โปรดตรวจสอบชื่อให้ถูกต้องก่อนกดยืนยัน</p>
-  </section>
+    <header class="hero">
+      <div class="eyebrow">MERRY CHRISTMAS · CLASS ACTIVITY</div>
+      <h1>Christmas Booth</h1>
+      <div class="hero-sub">แบ่งฝ่ายจัดซุ้มขายอาหาร</div>
+      <p>ห้อง ม.4/3 · Let's make something special together!</p>
+      <div class="ribbon">เลือกได้คนละ 1 ฝ่ายเท่านั้น ♡</div>
+    </header>
 
-  <section class="panel">
-    <h2>🎁 2. เลือกฝ่ายที่ต้องการ</h2>
-    <div id="departments" class="grid"><div class="loading">กำลังโหลดฝ่ายงาน...</div></div>
-    <button id="submit" class="submit" onclick="submitForm()">ยืนยันการเลือกฝ่าย 🎄</button>
-    <div id="notice" class="notice"></div>
-  </section>
+    <div class="decoration">✳  ·  ❄  ·  ✳</div>
 
-  <section class="panel">
-    <div class="summary-head">
-      <h2 style="margin:0">📋 สรุปรายชื่อแต่ละฝ่าย</h2>
-      <span class="total" id="total">กำลังโหลด...</span>
-    </div>
-    <p class="hint">รายชื่อจะอัปเดตหลังจากมีผู้ลงทะเบียน</p>
-    <div id="summary"><div class="loading">กำลังโหลดรายชื่อ...</div></div>
-  </section>
-  <div class="foot">Made with ♡ for M.4/3 · Christmas Festival</div>
-</div>
+    <section class="panel">
+      <div class="section-heading">
+        <span class="section-number">01.</span>
+        <h2>ลงทะเบียนเลือกฝ่าย</h2>
+      </div>
 
-<script>
-let data = null;
-let selectedDept = "";
+      <label class="field-label" for="student">
+        เลือกชื่อ-นามสกุลของตัวเอง
+      </label>
 
-function loadData(){
-  google.script.run.withSuccessHandler(render).withFailureHandler(showError).getBoothData();
-}
-function render(result){
-  data = result;
-  const student = document.getElementById('student');
-  const old = student.value;
-  student.innerHTML = '<option value="">— แตะเพื่อเลือกชื่อ —</option>';
-  result.students.forEach(name=>{
-    const o=document.createElement('option');o.value=name;o.textContent=name;student.appendChild(o);
-  });
-  if(old) student.value=old;
+      <select id="student">
+        <option value="">— แตะเพื่อเลือกชื่อ —</option>
+      </select>
 
-  document.getElementById('total').textContent =
-    `ลงทะเบียนแล้ว ${result.totalJoined} / ${result.totalStudents} คน`;
+      <p class="hint">♡ โปรดตรวจสอบชื่อให้ถูกต้องก่อนกดยืนยัน</p>
+    </section>
 
-  const container=document.getElementById('departments');
-  container.innerHTML='';
-  result.departments.forEach(d=>{
-    const card=document.createElement('label');
-    card.className='dept'+(d.full?' full':'')+(selectedDept===d.name?' selected':'');
-    card.innerHTML=`
-      <input type="radio" name="dept" value="">
-      <div class="dept-title"><span class="emoji">${d.emoji}</span><span></span></div>
-      <div class="countline"><span class="count"></span><span class="tag"></span></div>
-      <div class="bar"><div class="fill"></div></div>`;
-    card.querySelector('.dept-title span:last-child').textContent=d.name;
-    card.querySelector('.count').textContent=`${d.count} / ${d.capacity} คน`;
-    card.querySelector('.tag').textContent=d.full?'เต็มแล้ว':'ยังว่าง '+(d.capacity-d.count)+' ที่';
-    card.querySelector('.fill').style.width=Math.min(100,d.count/d.capacity*100)+'%';
-    if(!d.full){
-      card.onclick=()=>{
-        selectedDept=d.name;
-        document.querySelectorAll('.dept').forEach(x=>x.classList.remove('selected'));
-        card.classList.add('selected');
-      };
+    <section class="panel">
+      <div class="section-heading">
+        <span class="section-number">02.</span>
+        <h2>เลือกฝ่ายที่ต้องการ</h2>
+      </div>
+
+      <div id="departments" class="grid">
+        <div class="loading">กำลังโหลดฝ่ายงาน...</div>
+      </div>
+
+      <button id="submit" class="submit" onclick="submitForm()">
+        ยืนยันการเลือกฝ่าย ♡
+      </button>
+
+      <div id="notice" class="notice"></div>
+    </section>
+
+    <section class="panel">
+      <div class="summary-head">
+        <div class="section-heading" style="margin:0">
+          <span class="section-number">03.</span>
+          <h2>รายชื่อสมาชิกแต่ละฝ่าย</h2>
+        </div>
+        <span class="total" id="total">กำลังโหลด...</span>
+      </div>
+
+      <p class="hint">ตรวจสอบสมาชิกในแต่ละฝ่ายได้ที่นี่</p>
+
+      <div id="summary">
+        <div class="loading">กำลังโหลดรายชื่อ...</div>
+      </div>
+    </section>
+
+    <footer class="foot">
+      Made with ♡ for M.4/3
+      <br>
+      Christmas Festival
+    </footer>
+
+  </main>
+
+  <script>
+    let data = null;
+    let selectedDept = "";
+
+    // ส่วนเชื่อมต่อระบบเดิมชั่วคราว
+    // จะเปลี่ยนเป็น Firebase ในขั้นตอนถัดไป
+
+    function loadData() {
+      google.script.run
+        .withSuccessHandler(render)
+        .withFailureHandler(showError)
+        .getBoothData();
     }
-    container.appendChild(card);
-  });
 
-  const summary=document.getElementById('summary');
-  summary.innerHTML='';
-  result.departments.forEach(d=>{
-    const box=document.createElement('div');
-    box.style.cssText='padding:13px 0;border-bottom:1px solid #eee9df';
-    const head=document.createElement('div');
-    head.style.cssText='font-size:14px;font-weight:600;color:#365d49';
-    head.textContent=`${d.emoji} ${d.name} (${d.count}/${d.capacity})`;
-    box.appendChild(head);
-    if(d.members.length){
-      const ul=document.createElement('ol');ul.className='members';
-      d.members.forEach(n=>{const li=document.createElement('li');li.textContent=n;ul.appendChild(li)});
-      box.appendChild(ul);
-    }else{
-      const p=document.createElement('p');p.className='empty';p.textContent='ยังไม่มีสมาชิก';box.appendChild(p);
+    function render(result) {
+      data = result;
+
+      const student = document.getElementById('student');
+      const old = student.value;
+
+      student.innerHTML =
+        '<option value="">— แตะเพื่อเลือกชื่อ —</option>';
+
+      result.students.forEach(name => {
+        const option = document.createElement('option');
+        option.value = name;
+        option.textContent = name;
+        student.appendChild(option);
+      });
+
+      if (old) student.value = old;
+
+      document.getElementById('total').textContent =
+        `ลงทะเบียนแล้ว ${result.totalJoined} / ${result.totalStudents} คน`;
+
+      const container = document.getElementById('departments');
+      container.innerHTML = '';
+
+      result.departments.forEach(d => {
+        const card = document.createElement('div');
+
+        card.className =
+          'dept' +
+          (d.full ? ' full' : '') +
+          (selectedDept === d.name ? ' selected' : '');
+
+        card.innerHTML = `
+          <div class="dept-title">
+            <span class="emoji"></span>
+            <span class="dept-name"></span>
+          </div>
+          <div class="countline">
+            <span class="count"></span>
+            <span class="tag"></span>
+          </div>
+          <div class="bar">
+            <div class="fill"></div>
+          </div>
+          <div class="selected-mark">✓ เลือกฝ่ายนี้แล้ว</div>
+        `;
+
+        card.querySelector('.emoji').textContent = d.emoji;
+        card.querySelector('.dept-name').textContent = d.name;
+        card.querySelector('.count').textContent =
+          `${d.count} / ${d.capacity} คน`;
+
+        card.querySelector('.tag').textContent =
+          d.full ? 'เต็มแล้ว' : `ว่าง ${d.capacity - d.count} ที่`;
+
+        card.querySelector('.fill').style.width =
+          (d.capacity > 0
+            ? Math.min(100, d.count / d.capacity * 100)
+            : 0) + '%';
+
+        if (!d.full) {
+          card.setAttribute('role', 'button');
+          card.setAttribute('tabindex', '0');
+
+          const choose = () => {
+            selectedDept = d.name;
+
+            document.querySelectorAll('.dept').forEach(el => {
+              el.classList.remove('selected');
+            });
+
+            card.classList.add('selected');
+          };
+
+          card.addEventListener('click', choose);
+
+          card.addEventListener('keydown', event => {
+            if (event.key === 'Enter' || event.key === ' ') {
+              event.preventDefault();
+              choose();
+            }
+          });
+        }
+
+        container.appendChild(card);
+      });
+
+      const summary = document.getElementById('summary');
+      summary.innerHTML = '';
+
+      result.departments.forEach(d => {
+        const box = document.createElement('div');
+        box.className = 'summary-item';
+
+        const head = document.createElement('div');
+        head.className = 'summary-title';
+        head.textContent =
+          `${d.emoji} ${d.name} (${d.count}/${d.capacity})`;
+
+        box.appendChild(head);
+
+        if (d.members && d.members.length) {
+          const ul = document.createElement('ul');
+          ul.className = 'members';
+
+          d.members.forEach(name => {
+            const li = document.createElement('li');
+            li.textContent = name;
+            ul.appendChild(li);
+          });
+
+          box.appendChild(ul);
+        } else {
+          const empty = document.createElement('p');
+          empty.className = 'empty';
+          empty.textContent = 'ยังไม่มีสมาชิกในฝ่ายนี้';
+          box.appendChild(empty);
+        }
+
+        summary.appendChild(box);
+      });
     }
-    summary.appendChild(box);
-  });
-}
-function submitForm(){
-  const name=document.getElementById('student').value;
-  const notice=document.getElementById('notice');
-  const btn=document.getElementById('submit');
-  if(!name){showNotice('กรุณาเลือกชื่อของตัวเองก่อนนะ','err');return;}
-  if(!selectedDept){showNotice('กรุณาเลือกฝ่ายที่ต้องการก่อนนะ','err');return;}
-  btn.disabled=true;btn.textContent='กำลังบันทึก...';
-  google.script.run.withSuccessHandler(res=>{
-    btn.disabled=false;btn.textContent='ยืนยันการเลือกฝ่าย 🎄';
-    showNotice(res.message,res.ok?'ok':'err');
-    if(res.ok){document.getElementById('student').value='';selectedDept='';loadData();}
-  }).withFailureHandler(err=>{
-    btn.disabled=false;btn.textContent='ยืนยันการเลือกฝ่าย 🎄';showError(err);
-  }).submitChoice(name,selectedDept);
-}
-function showNotice(message,type){
-  const n=document.getElementById('notice');n.className='notice '+type;n.textContent=message;
-}
-function showError(err){showNotice(err.message||'เกิดข้อผิดพลาด กรุณาลองใหม่','err');}
-loadData();
-setInterval(loadData,15000);
-</script>
+
+    function submitForm() {
+      const name = document.getElementById('student').value;
+      const btn = document.getElementById('submit');
+
+      if (!name) {
+        showNotice('กรุณาเลือกชื่อของตัวเองก่อนนะ ♡', 'err');
+        return;
+      }
+
+      if (!selectedDept) {
+        showNotice('กรุณาเลือกฝ่ายที่ต้องการก่อนนะ ♡', 'err');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'กำลังบันทึก...';
+
+      google.script.run
+        .withSuccessHandler(res => {
+          btn.disabled = false;
+          btn.textContent = 'ยืนยันการเลือกฝ่าย ♡';
+
+          showNotice(res.message, res.ok ? 'ok' : 'err');
+
+          if (res.ok) {
+            document.getElementById('student').value = '';
+            selectedDept = '';
+            loadData();
+          }
+        })
+        .withFailureHandler(err => {
+          btn.disabled = false;
+          btn.textContent = 'ยืนยันการเลือกฝ่าย ♡';
+          showError(err);
+        })
+        .submitChoice(name, selectedDept);
+    }
+
+    function showNotice(message, type) {
+      const notice = document.getElementById('notice');
+      notice.className = 'notice ' + type;
+      notice.textContent = message;
+    }
+
+    function showError(err) {
+      showNotice(
+        err.message || 'เกิดข้อผิดพลาด กรุณาลองใหม่',
+        'err'
+      );
+    }
+
+    loadData();
+    setInterval(loadData, 15000);
+  </script>
 </body>
 </html>
