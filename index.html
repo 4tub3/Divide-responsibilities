@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Christmas Booth | M.4/3</title>
+
 <link href="https://fonts.googleapis.com/css2?family=Itim&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
@@ -59,7 +60,7 @@ select{
 .description{font-size:12px;line-height:1.8;margin:10px 0;color:#796c5c}
 .description div::before{content:"• ";color:var(--red)}
 .progress{height:6px;background:#eee9df;border-radius:10px;margin-top:8px;overflow:hidden}
-.progress-fill{height:100%;background:var(--green)}
+.progress-fill{height:100%;background:var(--green);transition:width .3s}
 .status{font-size:11px;color:var(--muted);margin-top:5px}
 .department button{
   width:100%;padding:10px;margin-top:10px;
@@ -76,13 +77,21 @@ button.main{
   font:22px 'Itim',cursive;cursor:pointer;
   box-shadow:0 4px 0 #944740;
 }
-button:disabled{opacity:.45;cursor:not-allowed}
-.notice{display:none;padding:12px;margin-top:14px;border-radius:10px;background:var(--green-light);font-size:13px;text-align:center}
-.summary-item{padding:12px;margin-bottom:10px;background:white;border:1px dashed var(--line);border-radius:12px}
+button:disabled{opacity:.6;cursor:not-allowed}
+.notice{
+  display:none;padding:12px;margin-top:14px;
+  border-radius:10px;background:var(--green-light);
+  font-size:13px;text-align:center;
+}
+.summary-item{
+  padding:12px;margin-bottom:10px;background:white;
+  border:1px dashed var(--line);border-radius:12px;
+}
 .summary-title{font-weight:600;color:var(--green)}
 .rule{font-size:13px;line-height:1.9;color:#796c5c}
 .rule li{margin-bottom:5px}
 .footer{text-align:center;margin-top:24px;color:var(--muted);font:17px 'Itim',cursive}
+.loading{text-align:center;padding:20px;color:var(--muted);font-size:13px}
 @media(min-width:600px){
  .departments{grid-template-columns:1fr 1fr}
 }
@@ -105,14 +114,16 @@ button:disabled{opacity:.45;cursor:not-allowed}
 
 <label for="student">ชื่อ - นามสกุล</label>
 <select id="student">
-<option value="">-- เลือกชื่อของคุณ --</option>
+  <option value="">-- เลือกชื่อของคุณ --</option>
 </select>
 
 <p style="font-size:12px;color:var(--muted)">
 เลือกฝ่ายที่ต้องการเข้าร่วม โดยสามารถดูรายละเอียดหน้าที่ของแต่ละฝ่ายได้
 </p>
 
-<div id="departments" class="departments"></div>
+<div id="departments" class="departments">
+  <div class="loading">กำลังโหลดข้อมูลฝ่าย...</div>
+</div>
 
 <button class="main" id="submit" disabled>ยืนยันการเลือก ♡</button>
 <div id="notice" class="notice"></div>
@@ -120,7 +131,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 
 <section class="panel">
 <h2>♡ สรุปสมาชิกแต่ละฝ่าย</h2>
-<div id="total" class="rule"></div>
+<div id="total" class="rule">กำลังโหลดข้อมูล...</div>
 <div id="summary"></div>
 </section>
 
@@ -137,7 +148,38 @@ button:disabled{opacity:.45;cursor:not-allowed}
 <div class="footer">Made with love & Christmas spirit ♡</div>
 </div>
 
-<script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+
+import {
+  getFirestore,
+  collection,
+  doc,
+  onSnapshot,
+  runTransaction
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+import {
+  getAuth,
+  signInAnonymously
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+// Firebase Project เดิม
+const firebaseConfig = {
+  apiKey: "AIzaSyDJNxZD6yWzsisc-y2knQgaG84P3qVfFXs",
+  authDomain: "divide-responsibilities.firebaseapp.com",
+  projectId: "divide-responsibilities",
+  storageBucket: "divide-responsibilities.firebasestorage.app",
+  messagingSenderId: "328153501523",
+  appId: "1:328153501523:web:6895b113524f43673b1ba6",
+  measurementId: "G-EZVY1JL16M"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const auth = getAuth(app);
+
+// รายชื่อนักเรียนทั้ง 39 คน
 const students = [
 "นายพาทิศ นิยม",
 "นายวิชยุตม์ เพียรธัญญะการ",
@@ -180,244 +222,456 @@ const students = [
 "น.ส.ปิ่นมณี ดีเคน"
 ];
 
-const departments = [
-{
- name:"ฝ่ายประสานงานและควบคุมงาน",emoji:"📋",capacity:2,members:[],
- tasks:[
- "ดูแลภาพรวมของร้าน",
- "ประสานงานระหว่างแต่ละฝ่าย",
- "ตรวจสอบความเรียบร้อยและแก้ไขปัญหา",
- "ควบคุมการทำงานให้เป็นไปตามแผน"
- ]
-},
-{
- name:"ฝ่ายการเงินและบัญชี",emoji:"💰",capacity:2,members:[],
- tasks:[
- "วางแผนงบประมาณ",
- "บันทึกรายรับและรายจ่าย",
- "สรุปยอดเงินและกำไรหลังจบงาน"
- ]
-},
-{
- name:"ฝ่ายจัดซื้อและจัดเตรียมอุปกรณ์",emoji:"🛒",capacity:3,members:[],
- tasks:[
- "จัดซื้อวัตถุดิบและเครื่องปรุง",
- "จัดซื้อแก้ว ถ้วย ช้อน หลอด และอุปกรณ์ต่าง ๆ",
- "จัดซื้อของตกแต่งร้าน",
- "ตรวจสอบจำนวนสิ่งของให้เพียงพอ"
- ]
-},
-{
- name:"ฝ่ายตกแต่งร้านและออกแบบ",emoji:"🎄",capacity:6,members:[],
- tasks:[
- "ออกแบบและทำป้ายร้าน",
- "ทำป้ายเมนูและป้ายราคา",
- "ตกแต่งซุ้ม"
- ]
-},
-{
- name:"ฝ่ายทำต๊อกบกกี",emoji:"🍲",capacity:3,members:[],
- tasks:[
- "ล้างและหั่นวัตถุดิบ",
- "ลวกวัตถุดิบและเตรียมใส่ภาชนะก่อนเริ่มขาย",
- "ปรุงน้ำซุปและส่วนผสม",
- "ตักน้ำซุปใส่ถ้วย"
- ]
-},
-{
- name:"ฝ่ายเครื่องดื่ม",emoji:"🥤",capacity:2,members:[],
- tasks:[
- "เตรียมน้ำแข็งและแตงโมใส่แก้ว",
- "เทนมและสไปรท์",
- "จัดเตรียมเครื่องดื่มให้พร้อมเสิร์ฟ"
- ]
-},
-{
- name:"ฝ่ายรับออร์เดอร์",emoji:"📝",capacity:2,members:[],
- tasks:[
- "รับออร์เดอร์จากลูกค้า",
- "แยกผู้รับออร์เดอร์น้ำและต๊อกบกกี",
- "แจ้งรายการอาหารให้ฝ่ายทำอาหาร"
- ]
-},
-{
- name:"ฝ่ายบริการและประชาสัมพันธ์/คิดเงิน",emoji:"📣",capacity:6,members:[],
- tasks:[
- "ประชาสัมพันธ์และเรียกลูกค้า",
- "แนะนำเมนูและราคา",
- "แจ้งวิธีรับคิวให้ลูกค้า",
- "ส่งอาหารและเครื่องดื่มให้ลูกค้า",
- "จัดระเบียบแถวลูกค้า",
- "รับเงินสดและสแกนจ่าย ทอนเงินและตรวจสอบยอดเงิน"
- ]
-},
-{
- name:"ฝ่ายจัดการพื้นที่และทำความสะอาด",emoji:"🧹",capacity:13,members:[],
- tasks:[
- "ดูแลความสะอาดบริเวณร้าน",
- "เก็บขยะและดูแลพื้นที่",
- "เติมวัตถุดิบและอุปกรณ์ที่ขาด",
- "จัดเตรียมของจากพื้นที่สำรอง",
- "เก็บอุปกรณ์และทำความสะอาดหลังจบงาน",
- "แบ่งทีมย่อยดูแลพื้นที่และช่วยเหลือฝ่ายอื่นตามความเหมาะสม"
- ]
-}
+// รหัสนักเรียนคงที่
+const studentIds = students.map((name,index) =>
+  "student" + String(index+1).padStart(3,"0")
+);
+
+// รายละเอียดแต่ละฝ่าย
+const departmentInfo = {
+  coordination:{
+    emoji:"📋",
+    tasks:[
+      "ดูแลภาพรวมของร้าน",
+      "ประสานงานระหว่างแต่ละฝ่าย",
+      "ตรวจสอบความเรียบร้อยและแก้ไขปัญหา",
+      "ควบคุมการทำงานให้เป็นไปตามแผน"
+    ]
+  },
+  finance:{
+    emoji:"💰",
+    tasks:[
+      "วางแผนงบประมาณ",
+      "บันทึกรายรับและรายจ่าย",
+      "สรุปยอดเงินและกำไรหลังจบงาน"
+    ]
+  },
+  purchasing:{
+    emoji:"🛒",
+    tasks:[
+      "จัดซื้อวัตถุดิบและเครื่องปรุง",
+      "จัดซื้อแก้ว ถ้วย ช้อน หลอด และอุปกรณ์ต่าง ๆ",
+      "จัดซื้อของตกแต่งร้าน",
+      "ตรวจสอบจำนวนสิ่งของให้เพียงพอ"
+    ]
+  },
+  decoration:{
+    emoji:"🎄",
+    tasks:[
+      "ออกแบบและทำป้ายร้าน",
+      "ทำป้ายเมนูและป้ายราคา",
+      "ตกแต่งซุ้ม"
+    ]
+  },
+  tteokbokki:{
+    emoji:"🍲",
+    tasks:[
+      "ล้างและหั่นวัตถุดิบ",
+      "ลวกวัตถุดิบและเตรียมใส่ภาชนะก่อนเริ่มขาย",
+      "ปรุงน้ำซุปและส่วนผสม",
+      "ตักน้ำซุปใส่ถ้วย"
+    ]
+  },
+  drinks:{
+    emoji:"🥤",
+    tasks:[
+      "เตรียมน้ำแข็งและแตงโมใส่แก้ว",
+      "เทนมและสไปรท์",
+      "จัดเตรียมเครื่องดื่มให้พร้อมเสิร์ฟ"
+    ]
+  },
+  orders:{
+    emoji:"📝",
+    tasks:[
+      "รับออร์เดอร์จากลูกค้า",
+      "แยกผู้รับออร์เดอร์น้ำและต๊อกบกกี",
+      "แจ้งรายการอาหารให้ฝ่ายทำอาหาร"
+    ]
+  },
+  service:{
+    emoji:"📣",
+    tasks:[
+      "ประชาสัมพันธ์และเรียกลูกค้า",
+      "แนะนำเมนูและราคา",
+      "แจ้งวิธีรับคิวให้ลูกค้า",
+      "ส่งอาหารและเครื่องดื่มให้ลูกค้า",
+      "จัดระเบียบแถวลูกค้า",
+      "รับเงินสดและสแกนจ่าย ทอนเงินและตรวจสอบยอดเงิน"
+    ]
+  },
+  cleaning:{
+    emoji:"🧹",
+    tasks:[
+      "ดูแลความสะอาดบริเวณร้าน",
+      "เก็บขยะและดูแลพื้นที่",
+      "เติมวัตถุดิบและอุปกรณ์ที่ขาด",
+      "จัดเตรียมของจากพื้นที่สำรอง",
+      "เก็บอุปกรณ์และทำความสะอาดหลังจบงาน",
+      "แบ่งทีมย่อยดูแลพื้นที่และช่วยเหลือฝ่ายอื่นตามความเหมาะสม"
+    ]
+  }
+};
+
+const departmentOrder = [
+  "coordination",
+  "finance",
+  "purchasing",
+  "decoration",
+  "tteokbokki",
+  "drinks",
+  "orders",
+  "service",
+  "cleaning"
 ];
 
-const studentSelect=document.getElementById("student");
-const departmentBox=document.getElementById("departments");
-const submitButton=document.getElementById("submit");
-let selected="";
+const studentSelect = document.getElementById("student");
+const departmentBox = document.getElementById("departments");
+const submitButton = document.getElementById("submit");
 
-students.forEach(name=>{
- const option=document.createElement("option");
- option.value=name;
- option.textContent=name;
- studentSelect.appendChild(option);
-});
+let departments = [];
+let selected = "";
+let busy = false;
+let unsubscribeDepartments = null;
 
-function render(){
- departmentBox.innerHTML="";
-
- departments.forEach(dept=>{
-  const full=dept.members.length>=dept.capacity;
-  const card=document.createElement("div");
-  card.className="department"+(selected===dept.name?" selected":"");
-
-  const head=document.createElement("div");
-  head.className="dept-head";
-
-  const emoji=document.createElement("span");
-  emoji.className="emoji";
-  emoji.textContent=dept.emoji;
-
-  const title=document.createElement("span");
-  title.className="dept-name";
-  title.textContent=dept.name;
-
-  const count=document.createElement("span");
-  count.className="dept-count";
-  count.textContent=dept.members.length+"/"+dept.capacity+" คน";
-
-  head.append(emoji,title,count);
-  card.appendChild(head);
-
-  const description=document.createElement("div");
-  description.className="description";
-
-  dept.tasks.forEach(task=>{
-   const line=document.createElement("div");
-   line.textContent=task;
-   description.appendChild(line);
-  });
-
-  card.appendChild(description);
-
-  const progress=document.createElement("div");
-  progress.className="progress";
-  const fill=document.createElement("div");
-  fill.className="progress-fill";
-  fill.style.width=(dept.members.length/dept.capacity*100)+"%";
-  progress.appendChild(fill);
-  card.appendChild(progress);
-
-  const status=document.createElement("div");
-  status.className="status";
-  status.textContent=full?"ฝ่ายนี้เต็มแล้ว":"ยังเปิดรับสมาชิก";
-  card.appendChild(status);
-
-  const button=document.createElement("button");
-  button.textContent=selected===dept.name?"✓ เลือกฝ่ายนี้แล้ว":"เลือกฝ่ายนี้";
-  button.disabled=full;
-  button.onclick=()=>{
-   selected=dept.name;
-   render();
-   updateButton();
-  };
-  card.appendChild(button);
-
-  departmentBox.appendChild(card);
- });
-
- renderSummary();
-}
-
-function renderSummary(){
- const summary=document.getElementById("summary");
- summary.innerHTML="";
-
- departments.forEach(dept=>{
-  const item=document.createElement("div");
-  item.className="summary-item";
-
-  const title=document.createElement("div");
-  title.className="summary-title";
-  title.textContent=dept.emoji+" "+dept.name+
-   " ("+dept.members.length+"/"+dept.capacity+")";
-
-  const list=document.createElement("div");
-  list.className="member-list";
-
-  if(dept.members.length===0){
-   const empty=document.createElement("span");
-   empty.className="status";
-   empty.textContent="ยังไม่มีสมาชิก";
-   list.appendChild(empty);
-  }else{
-   dept.members.forEach(name=>{
-    const chip=document.createElement("span");
-    chip.className="member";
-    chip.textContent=name;
-    list.appendChild(chip);
-   });
-  }
-
-  item.append(title,list);
-  summary.appendChild(item);
- });
-
- const joined=departments.reduce((sum,d)=>sum+d.members.length,0);
- document.getElementById("total").textContent=
-  "มีสมาชิกแล้ว "+joined+" / "+students.length+" คน";
-}
-
-function updateButton(){
- submitButton.disabled=!(studentSelect.value&&selected);
-}
-
-studentSelect.addEventListener("change",updateButton);
-
-submitButton.addEventListener("click",()=>{
- const name=studentSelect.value;
- const dept=departments.find(d=>d.name===selected);
-
- if(!name||!dept)return;
-
- if(departments.some(d=>d.members.includes(name))){
-  showNotice("รายชื่อนี้เลือกฝ่ายไปแล้ว");
-  return;
- }
-
- if(dept.members.length>=dept.capacity){
-  showNotice("ฝ่ายนี้เต็มแล้ว กรุณาเลือกฝ่ายอื่น");
-  return;
- }
-
- dept.members.push(name);
- selected="";
- studentSelect.value="";
- showNotice("เลือกฝ่ายสำเร็จแล้ว ♡");
- render();
- updateButton();
+// สร้างตัวเลือกชื่อนักเรียน
+students.forEach((name,index)=>{
+  const option = document.createElement("option");
+  option.value = studentIds[index];
+  option.textContent = name;
+  studentSelect.appendChild(option);
 });
 
 function showNotice(message){
- const notice=document.getElementById("notice");
- notice.textContent=message;
- notice.style.display="block";
+  const notice = document.getElementById("notice");
+  notice.textContent = message;
+  notice.style.display = "block";
 }
 
-render();
+function updateButton(){
+  submitButton.disabled = !(
+    studentSelect.value &&
+    selected &&
+    !busy
+  );
+}
+
+function render(){
+  departmentBox.innerHTML = "";
+
+  departments.forEach(dept=>{
+    const info = departmentInfo[dept.id] || {
+      emoji:"🎄",
+      tasks:[]
+    };
+
+    const full = dept.memberIds.length >= dept.capacity;
+
+    const card = document.createElement("div");
+    card.className =
+      "department" +
+      (selected === dept.id ? " selected" : "");
+
+    const head = document.createElement("div");
+    head.className = "dept-head";
+
+    const emoji = document.createElement("span");
+    emoji.className = "emoji";
+    emoji.textContent = info.emoji;
+
+    const title = document.createElement("span");
+    title.className = "dept-name";
+    title.textContent = dept.name;
+
+    const count = document.createElement("span");
+    count.className = "dept-count";
+    count.textContent =
+      dept.memberIds.length + "/" + dept.capacity + " คน";
+
+    head.append(emoji,title,count);
+    card.appendChild(head);
+
+    const description = document.createElement("div");
+    description.className = "description";
+
+    info.tasks.forEach(task=>{
+      const line = document.createElement("div");
+      line.textContent = task;
+      description.appendChild(line);
+    });
+
+    card.appendChild(description);
+
+    const progress = document.createElement("div");
+    progress.className = "progress";
+
+    const fill = document.createElement("div");
+    fill.className = "progress-fill";
+    fill.style.width =
+      Math.min(100,dept.memberIds.length/dept.capacity*100) + "%";
+
+    progress.appendChild(fill);
+    card.appendChild(progress);
+
+    const status = document.createElement("div");
+    status.className = "status";
+    status.textContent =
+      full ? "ฝ่ายนี้เต็มแล้ว" : "ยังเปิดรับสมาชิก";
+
+    card.appendChild(status);
+
+    const memberList = document.createElement("div");
+    memberList.className = "member-list";
+
+    if(dept.memberNames.length === 0){
+      const empty = document.createElement("span");
+      empty.className = "status";
+      empty.textContent = "ยังไม่มีสมาชิก";
+      memberList.appendChild(empty);
+    }else{
+      dept.memberNames.forEach(name=>{
+        const chip = document.createElement("span");
+        chip.className = "member";
+        chip.textContent = name;
+        memberList.appendChild(chip);
+      });
+    }
+
+    card.appendChild(memberList);
+
+    const button = document.createElement("button");
+    button.textContent =
+      selected === dept.id
+        ? "✓ เลือกฝ่ายนี้แล้ว"
+        : "เลือกฝ่ายนี้";
+
+    button.disabled = full || busy;
+
+    button.onclick = ()=>{
+      selected = dept.id;
+      render();
+      updateButton();
+    };
+
+    card.appendChild(button);
+    departmentBox.appendChild(card);
+  });
+
+  renderSummary();
+}
+
+function renderSummary(){
+  const summary = document.getElementById("summary");
+  summary.innerHTML = "";
+
+  departments.forEach(dept=>{
+    const info = departmentInfo[dept.id] || {
+      emoji:"🎄"
+    };
+
+    const item = document.createElement("div");
+    item.className = "summary-item";
+
+    const title = document.createElement("div");
+    title.className = "summary-title";
+    title.textContent =
+      info.emoji + " " + dept.name +
+      " (" + dept.memberIds.length +
+      "/" + dept.capacity + ")";
+
+    const list = document.createElement("div");
+    list.className = "member-list";
+
+    if(dept.memberNames.length === 0){
+      const empty = document.createElement("span");
+      empty.className = "status";
+      empty.textContent = "ยังไม่มีสมาชิก";
+      list.appendChild(empty);
+    }else{
+      dept.memberNames.forEach(name=>{
+        const chip = document.createElement("span");
+        chip.className = "member";
+        chip.textContent = name;
+        list.appendChild(chip);
+      });
+    }
+
+    item.append(title,list);
+    summary.appendChild(item);
+  });
+
+  const joined = departments.reduce(
+    (sum,dept)=>sum + dept.memberIds.length,
+    0
+  );
+
+  document.getElementById("total").textContent =
+    "มีสมาชิกแล้ว " + joined + " / " +
+    students.length + " คน";
+}
+
+// เลือกฝ่ายและบันทึกด้วย Transaction
+submitButton.addEventListener("click",async()=>{
+  const studentId = studentSelect.value;
+  const studentIndex = studentIds.indexOf(studentId);
+  const name = students[studentIndex];
+  const dept = departments.find(d=>d.id === selected);
+
+  if(!studentId || studentIndex < 0 || !dept || busy){
+    return;
+  }
+
+  busy = true;
+  updateButton();
+  showNotice("กำลังบันทึกข้อมูล...");
+
+  try{
+    await runTransaction(db,async transaction=>{
+      const assignmentRef = doc(
+        db,"assignments",studentId
+      );
+
+      const departmentRef = doc(
+        db,"departments",dept.id
+      );
+
+      // อ่านข้อมูลทั้งหมดก่อนเขียน
+      const assignmentSnap =
+        await transaction.get(assignmentRef);
+
+      const departmentSnap =
+        await transaction.get(departmentRef);
+
+      if(!departmentSnap.exists()){
+        throw new Error("ไม่พบข้อมูลฝ่ายนี้ในฐานข้อมูล");
+      }
+
+      const existingAssignment = assignmentSnap.exists()
+        ? assignmentSnap.data()
+        : null;
+
+      if(
+        existingAssignment &&
+        existingAssignment.departmentId
+      ){
+        throw new Error("รายชื่อนี้เลือกฝ่ายไปแล้ว");
+      }
+
+      const data = departmentSnap.data();
+
+      const memberIds = Array.isArray(data.memberIds)
+        ? data.memberIds.filter(Boolean)
+        : [];
+
+      const memberNames = Array.isArray(data.memberNames)
+        ? data.memberNames.filter(Boolean)
+        : [];
+
+      const capacity = Number(data.capacity);
+
+      if(
+        memberIds.includes(studentId) ||
+        memberNames.includes(name)
+      ){
+        throw new Error("รายชื่อนี้มีอยู่ในฝ่ายแล้ว");
+      }
+
+      if(memberIds.length >= capacity){
+        throw new Error("ฝ่ายนี้เต็มแล้ว กรุณาเลือกฝ่ายอื่น");
+      }
+
+      transaction.update(departmentRef,{
+        memberIds:[...memberIds,studentId],
+        memberNames:[...memberNames,name],
+        count:memberIds.length+1
+      });
+
+      transaction.set(assignmentRef,{
+        name:name,
+        departmentId:dept.id
+      },{merge:true});
+    });
+
+    selected = "";
+    studentSelect.value = "";
+
+    showNotice("เลือกฝ่ายสำเร็จแล้ว ♡");
+
+  }catch(error){
+    console.error(error);
+    showNotice(
+      error.message || "บันทึกไม่สำเร็จ กรุณาลองใหม่"
+    );
+  }finally{
+    busy = false;
+    updateButton();
+  }
+});
+
+studentSelect.addEventListener("change",()=>{
+  updateButton();
+});
+
+// โหลดข้อมูลจาก Firebase
+async function startApp(){
+  try{
+    await signInAnonymously(auth);
+
+    if(unsubscribeDepartments){
+      unsubscribeDepartments();
+    }
+
+    unsubscribeDepartments = onSnapshot(
+      collection(db,"departments"),
+      snapshot=>{
+        const loaded = snapshot.docs.map(item=>{
+          const data = item.data();
+
+          return {
+            id:item.id,
+            name:data.name || "",
+            capacity:Number(data.capacity || 0),
+            memberIds:Array.isArray(data.memberIds)
+              ? data.memberIds.filter(Boolean)
+              : [],
+            memberNames:Array.isArray(data.memberNames)
+              ? data.memberNames.filter(Boolean)
+              : []
+          };
+        });
+
+        departments = loaded.sort((a,b)=>{
+          return departmentOrder.indexOf(a.id) -
+                 departmentOrder.indexOf(b.id);
+        });
+
+        if(departments.length !== 9){
+          showNotice(
+            "พบข้อมูล " + departments.length +
+            " ฝ่าย กรุณาตรวจสอบ Collection departments"
+          );
+        }
+
+        render();
+        updateButton();
+      },
+      error=>{
+        console.error(error);
+        showNotice(
+          "โหลดข้อมูลไม่สำเร็จ: " + error.message
+        );
+      }
+    );
+
+  }catch(error){
+    console.error(error);
+    showNotice(
+      "เชื่อมต่อ Firebase ไม่สำเร็จ: " + error.message
+    );
+  }
+}
+
+startApp();
 </script>
+
 </body>
 </html>
