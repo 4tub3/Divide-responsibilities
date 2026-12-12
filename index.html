@@ -6,10 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Christmas Booth | M.4/3</title>
 <link href="https://fonts.googleapis.com/css2?family=Itim&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
 :root {
   --green:#536b52;
-  --green2:#e8eee1;
+  --green-light:#e8eee1;
   --red:#b65c55;
   --cream:#f7f1e6;
   --paper:#fffdf7;
@@ -19,91 +20,120 @@
 }
 *{box-sizing:border-box}
 body{
-  margin:0;padding:18px 13px 40px;
+  margin:0;padding:16px 12px 40px;
   font-family:'Prompt',sans-serif;color:var(--brown);
-  background-color:var(--cream);
+  background:var(--cream);
   background-image:radial-gradient(#ded2bd .8px,transparent .8px);
   background-size:18px 18px;
 }
-.container{max-width:760px;margin:auto}
+.container{max-width:780px;margin:auto}
 header{
-  padding:32px 15px;text-align:center;color:white;
-  background:var(--green);border-radius:24px 24px 12px 24px;
+  padding:30px 15px;text-align:center;color:white;
+  background:var(--green);border-radius:24px;
   box-shadow:0 6px 0 #3f5740;
 }
 header h1{font:42px 'Itim',cursive;margin:0}
 header p{font-size:13px;margin:8px 0 0}
 .decor{text-align:center;color:var(--red);margin:16px;letter-spacing:8px}
 .panel{
-  background:var(--paper);padding:20px;margin-top:20px;
-  border:2px solid var(--line);border-radius:18px 18px 18px 8px;
+  background:var(--paper);padding:19px;margin-top:18px;
+  border:2px solid var(--line);border-radius:18px;
   box-shadow:0 4px 0 #e6dccd;
 }
-h2{font:27px 'Itim',cursive;color:var(--green);margin:0 0 15px}
+h2{font:27px 'Itim',cursive;color:var(--green);margin:0 0 14px}
 label{display:block;font-size:14px;font-weight:500;margin:12px 0 7px}
 select{
   width:100%;padding:13px;border:1.5px solid var(--line);
   border-radius:12px;background:white;color:var(--brown);
   font:14px 'Prompt',sans-serif;
 }
-.departments{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;
-}
+.departments{display:grid;grid-template-columns:1fr;gap:12px}
 .department{
-  position:relative;padding:14px 8px;text-align:center;
-  background:white;border:1.5px solid var(--line);
-  border-radius:15px;cursor:pointer;transition:.2s;
+  padding:15px;background:white;border:1.5px solid var(--line);
+  border-radius:14px;
 }
-.department.selected{background:var(--green2);border:2px solid var(--green)}
-.department.disabled{opacity:.45;background:#eeeae3;cursor:not-allowed}
-.emoji{font-size:27px;display:block}
-.name{font-size:13px;font-weight:600;margin-top:5px}
-.count{font-size:11px;color:var(--muted);margin-top:5px}
-.progress{height:6px;background:#eee9df;border-radius:10px;margin-top:9px;overflow:hidden}
+.dept-head{display:flex;align-items:center;gap:10px}
+.emoji{font-size:28px}
+.dept-name{font-weight:600;color:var(--green)}
+.dept-count{margin-left:auto;font-size:12px;color:var(--muted);white-space:nowrap}
+.description{font-size:12px;line-height:1.8;margin:10px 0;color:#796c5c}
+.description div::before{content:"• ";color:var(--red)}
+.progress{height:6px;background:#eee9df;border-radius:10px;margin-top:8px;overflow:hidden}
 .progress-fill{height:100%;background:var(--green)}
-button{
+.status{font-size:11px;color:var(--muted);margin-top:5px}
+.department button{
+  width:100%;padding:10px;margin-top:10px;
+  background:var(--green);color:white;border:0;border-radius:10px;
+  font:16px 'Itim',cursive;cursor:pointer;
+}
+.department button:disabled{background:#aaa;cursor:not-allowed}
+.department.selected{border:2px solid var(--green);background:var(--green-light)}
+.member-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.member{padding:5px 9px;background:#f5e6df;border-radius:20px;font-size:11px}
+button.main{
   width:100%;padding:14px;margin-top:17px;
   background:var(--red);color:white;border:0;border-radius:13px;
   font:22px 'Itim',cursive;cursor:pointer;
   box-shadow:0 4px 0 #944740;
 }
 button:disabled{opacity:.45;cursor:not-allowed}
-.notice{display:none;padding:12px;margin-top:14px;border-radius:10px;background:var(--green2);font-size:13px;text-align:center}
-.summary-item{padding:13px;margin-bottom:12px;background:white;border:1px dashed var(--line);border-radius:12px}
-.summary-title{font-weight:600;color:var(--green);margin-bottom:8px}
-.member-list{display:flex;flex-wrap:wrap;gap:6px}
-.member{padding:5px 9px;background:#f5e6df;border-radius:20px;font-size:11px}
-.empty{font-size:12px;color:var(--muted)}
-.footer{text-align:center;margin-top:25px;color:var(--muted);font:17px 'Itim',cursive}
-@media(max-width:390px){.panel{padding:15px}.departments{gap:7px}.name{font-size:12px}}
+.notice{display:none;padding:12px;margin-top:14px;border-radius:10px;background:var(--green-light);font-size:13px;text-align:center}
+.summary-item{padding:12px;margin-bottom:10px;background:white;border:1px dashed var(--line);border-radius:12px}
+.summary-title{font-weight:600;color:var(--green)}
+.rule{font-size:13px;line-height:1.9;color:#796c5c}
+.rule li{margin-bottom:5px}
+.footer{text-align:center;margin-top:24px;color:var(--muted);font:17px 'Itim',cursive}
+@media(min-width:600px){
+ .departments{grid-template-columns:1fr 1fr}
+}
 </style>
 </head>
+
 <body>
 <div class="container">
+
 <header>
   <h1>Christmas Booth</h1>
-  <p>กิจกรรมแบ่งหน้าที่จัดซุ้มคริสต์มาส · M.4/3</p>
+  <p>แบ่งหน้าที่จัดซุ้มขายอาหารเทศกาลวันคริสต์มาส</p>
+  <p>M.4/3 · 39 MEMBERS</p>
 </header>
+
 <div class="decor">✦ ❄ ✦ ❄ ✦</div>
 
 <section class="panel">
-<h2>♡ เลือกหน้าที่ของตัวเอง</h2>
+<h2>♡ เลือกฝ่ายของตัวเอง</h2>
+
 <label for="student">ชื่อ - นามสกุล</label>
 <select id="student">
 <option value="">-- เลือกชื่อของคุณ --</option>
 </select>
 
-<label>เลือกฝ่ายที่ต้องการเข้าร่วม</label>
+<p style="font-size:12px;color:var(--muted)">
+เลือกฝ่ายที่ต้องการเข้าร่วม โดยสามารถดูรายละเอียดหน้าที่ของแต่ละฝ่ายได้
+</p>
+
 <div id="departments" class="departments"></div>
-<button id="submit" disabled>ยืนยันการเลือก ♡</button>
+
+<button class="main" id="submit" disabled>ยืนยันการเลือก ♡</button>
 <div id="notice" class="notice"></div>
 </section>
 
 <section class="panel">
-<h2>♡ สมาชิกแต่ละฝ่าย</h2>
-<div id="total" class="count"></div>
+<h2>♡ สรุปสมาชิกแต่ละฝ่าย</h2>
+<div id="total" class="rule"></div>
 <div id="summary"></div>
 </section>
+
+<section class="panel">
+<h2>♡ ข้อตกลงการทำงาน</h2>
+<ul class="rule">
+<li>ภายในร้านจะมีคนประจำไม่เกิน 5–6 คน เพื่อไม่ให้เกิดความแออัด</li>
+<li>สมาชิกฝ่ายอื่น ๆ จะปฏิบัติงานบริเวณนอกร้านหรือพื้นที่เตรียมของตามหน้าที่</li>
+<li>สมาชิกสามารถสลับเวรและช่วยเหลือกันได้ตามความเหมาะสม</li>
+<li>ทุกคนมีส่วนร่วมในการเตรียมร้านและเก็บร้านหลังจบงาน</li>
+</ul>
+</section>
+
 <div class="footer">Made with love & Christmas spirit ♡</div>
 </div>
 
@@ -150,108 +180,243 @@ const students = [
 "น.ส.ปิ่นมณี ดีเคน"
 ];
 
-// ใส่ชื่อฝ่ายและจำนวนที่รับตามข้อมูลจริงของห้อง
 const departments = [
-  {name:"ฝ่ายตกแต่ง",emoji:"🎄",capacity:5,members:[]},
-  {name:"ฝ่ายอุปกรณ์",emoji:"🎁",capacity:5,members:[]},
-  {name:"ฝ่ายสถานที่",emoji:"🏠",capacity:5,members:[]},
-  {name:"ฝ่ายประชาสัมพันธ์",emoji:"📣",capacity:5,members:[]},
-  {name:"ฝ่ายกิจกรรม",emoji:"⭐",capacity:5,members:[]},
-  {name:"ฝ่ายอาหาร",emoji:"🍪",capacity:5,members:[]},
-  {name:"ฝ่ายการเงิน",emoji:"💰",capacity:5,members:[]},
-  {name:"ฝ่ายประสานงาน",emoji:"🔔",capacity:5,members:[]},
-  {name:"ฝ่ายอื่น ๆ",emoji:"🧸",capacity:5,members:[]}
+{
+ name:"ฝ่ายประสานงานและควบคุมงาน",emoji:"📋",capacity:2,members:[],
+ tasks:[
+ "ดูแลภาพรวมของร้าน",
+ "ประสานงานระหว่างแต่ละฝ่าย",
+ "ตรวจสอบความเรียบร้อยและแก้ไขปัญหา",
+ "ควบคุมการทำงานให้เป็นไปตามแผน"
+ ]
+},
+{
+ name:"ฝ่ายการเงินและบัญชี",emoji:"💰",capacity:2,members:[],
+ tasks:[
+ "วางแผนงบประมาณ",
+ "บันทึกรายรับและรายจ่าย",
+ "สรุปยอดเงินและกำไรหลังจบงาน"
+ ]
+},
+{
+ name:"ฝ่ายจัดซื้อและจัดเตรียมอุปกรณ์",emoji:"🛒",capacity:3,members:[],
+ tasks:[
+ "จัดซื้อวัตถุดิบและเครื่องปรุง",
+ "จัดซื้อแก้ว ถ้วย ช้อน หลอด และอุปกรณ์ต่าง ๆ",
+ "จัดซื้อของตกแต่งร้าน",
+ "ตรวจสอบจำนวนสิ่งของให้เพียงพอ"
+ ]
+},
+{
+ name:"ฝ่ายตกแต่งร้านและออกแบบ",emoji:"🎄",capacity:6,members:[],
+ tasks:[
+ "ออกแบบและทำป้ายร้าน",
+ "ทำป้ายเมนูและป้ายราคา",
+ "ตกแต่งซุ้ม"
+ ]
+},
+{
+ name:"ฝ่ายทำต๊อกบกกี",emoji:"🍲",capacity:3,members:[],
+ tasks:[
+ "ล้างและหั่นวัตถุดิบ",
+ "ลวกวัตถุดิบและเตรียมใส่ภาชนะก่อนเริ่มขาย",
+ "ปรุงน้ำซุปและส่วนผสม",
+ "ตักน้ำซุปใส่ถ้วย"
+ ]
+},
+{
+ name:"ฝ่ายเครื่องดื่ม",emoji:"🥤",capacity:2,members:[],
+ tasks:[
+ "เตรียมน้ำแข็งและแตงโมใส่แก้ว",
+ "เทนมและสไปรท์",
+ "จัดเตรียมเครื่องดื่มให้พร้อมเสิร์ฟ"
+ ]
+},
+{
+ name:"ฝ่ายรับออร์เดอร์",emoji:"📝",capacity:2,members:[],
+ tasks:[
+ "รับออร์เดอร์จากลูกค้า",
+ "แยกผู้รับออร์เดอร์น้ำและต๊อกบกกี",
+ "แจ้งรายการอาหารให้ฝ่ายทำอาหาร"
+ ]
+},
+{
+ name:"ฝ่ายบริการและประชาสัมพันธ์/คิดเงิน",emoji:"📣",capacity:6,members:[],
+ tasks:[
+ "ประชาสัมพันธ์และเรียกลูกค้า",
+ "แนะนำเมนูและราคา",
+ "แจ้งวิธีรับคิวให้ลูกค้า",
+ "ส่งอาหารและเครื่องดื่มให้ลูกค้า",
+ "จัดระเบียบแถวลูกค้า",
+ "รับเงินสดและสแกนจ่าย ทอนเงินและตรวจสอบยอดเงิน"
+ ]
+},
+{
+ name:"ฝ่ายจัดการพื้นที่และทำความสะอาด",emoji:"🧹",capacity:13,members:[],
+ tasks:[
+ "ดูแลความสะอาดบริเวณร้าน",
+ "เก็บขยะและดูแลพื้นที่",
+ "เติมวัตถุดิบและอุปกรณ์ที่ขาด",
+ "จัดเตรียมของจากพื้นที่สำรอง",
+ "เก็บอุปกรณ์และทำความสะอาดหลังจบงาน",
+ "แบ่งทีมย่อยดูแลพื้นที่และช่วยเหลือฝ่ายอื่นตามความเหมาะสม"
+ ]
+}
 ];
 
-let selected = "";
-const studentSelect = document.getElementById("student");
-const departmentBox = document.getElementById("departments");
-const submitButton = document.getElementById("submit");
+const studentSelect=document.getElementById("student");
+const departmentBox=document.getElementById("departments");
+const submitButton=document.getElementById("submit");
+let selected="";
 
 students.forEach(name=>{
-  const option=document.createElement("option");
-  option.value=name;
-  option.textContent=name;
-  studentSelect.appendChild(option);
+ const option=document.createElement("option");
+ option.value=name;
+ option.textContent=name;
+ studentSelect.appendChild(option);
 });
 
 function render(){
-  departmentBox.innerHTML="";
-  departments.forEach((dept,index)=>{
-    const full=dept.members.length>=dept.capacity;
-    const card=document.createElement("div");
-    card.className="department"+(full?" disabled":"")+(selected===dept.name?" selected":"");
-    card.innerHTML=`
-      <span class="emoji">${dept.emoji}</span>
-      <div class="name">${dept.name}</div>
-      <div class="count">${dept.members.length}/${dept.capacity} คน</div>
-      <div class="progress"><div class="progress-fill" style="width:${dept.members.length/dept.capacity*100}%"></div></div>
-      <div class="count">${full?"เต็มแล้ว":selected===dept.name?"✓ เลือกแล้ว":"ยังรับสมาชิก"}</div>`;
-    if(!full) card.onclick=()=>{selected=dept.name;render();updateButton()};
-    departmentBox.appendChild(card);
+ departmentBox.innerHTML="";
+
+ departments.forEach(dept=>{
+  const full=dept.members.length>=dept.capacity;
+  const card=document.createElement("div");
+  card.className="department"+(selected===dept.name?" selected":"");
+
+  const head=document.createElement("div");
+  head.className="dept-head";
+
+  const emoji=document.createElement("span");
+  emoji.className="emoji";
+  emoji.textContent=dept.emoji;
+
+  const title=document.createElement("span");
+  title.className="dept-name";
+  title.textContent=dept.name;
+
+  const count=document.createElement("span");
+  count.className="dept-count";
+  count.textContent=dept.members.length+"/"+dept.capacity+" คน";
+
+  head.append(emoji,title,count);
+  card.appendChild(head);
+
+  const description=document.createElement("div");
+  description.className="description";
+
+  dept.tasks.forEach(task=>{
+   const line=document.createElement("div");
+   line.textContent=task;
+   description.appendChild(line);
   });
 
-  const summary=document.getElementById("summary");
-  summary.innerHTML="";
-  departments.forEach(dept=>{
-    const item=document.createElement("div");
-    item.className="summary-item";
-    const title=document.createElement("div");
-    title.className="summary-title";
-    title.textContent=`${dept.emoji} ${dept.name} (${dept.members.length}/${dept.capacity})`;
-    const list=document.createElement("div");
-    list.className="member-list";
-    if(dept.members.length){
-      dept.members.forEach(name=>{
-        const chip=document.createElement("span");
-        chip.className="member";
-        chip.textContent=name;
-        list.appendChild(chip);
-      });
-    }else{
-      const empty=document.createElement("span");
-      empty.className="empty";
-      empty.textContent="ยังไม่มีสมาชิก";
-      list.appendChild(empty);
-    }
-    item.append(title,list);
-    summary.appendChild(item);
-  });
+  card.appendChild(description);
 
-  const joined=departments.reduce((sum,dept)=>sum+dept.members.length,0);
-  document.getElementById("total").textContent=`มีสมาชิกแล้ว ${joined} / ${students.length} คน`;
+  const progress=document.createElement("div");
+  progress.className="progress";
+  const fill=document.createElement("div");
+  fill.className="progress-fill";
+  fill.style.width=(dept.members.length/dept.capacity*100)+"%";
+  progress.appendChild(fill);
+  card.appendChild(progress);
+
+  const status=document.createElement("div");
+  status.className="status";
+  status.textContent=full?"ฝ่ายนี้เต็มแล้ว":"ยังเปิดรับสมาชิก";
+  card.appendChild(status);
+
+  const button=document.createElement("button");
+  button.textContent=selected===dept.name?"✓ เลือกฝ่ายนี้แล้ว":"เลือกฝ่ายนี้";
+  button.disabled=full;
+  button.onclick=()=>{
+   selected=dept.name;
+   render();
+   updateButton();
+  };
+  card.appendChild(button);
+
+  departmentBox.appendChild(card);
+ });
+
+ renderSummary();
+}
+
+function renderSummary(){
+ const summary=document.getElementById("summary");
+ summary.innerHTML="";
+
+ departments.forEach(dept=>{
+  const item=document.createElement("div");
+  item.className="summary-item";
+
+  const title=document.createElement("div");
+  title.className="summary-title";
+  title.textContent=dept.emoji+" "+dept.name+
+   " ("+dept.members.length+"/"+dept.capacity+")";
+
+  const list=document.createElement("div");
+  list.className="member-list";
+
+  if(dept.members.length===0){
+   const empty=document.createElement("span");
+   empty.className="status";
+   empty.textContent="ยังไม่มีสมาชิก";
+   list.appendChild(empty);
+  }else{
+   dept.members.forEach(name=>{
+    const chip=document.createElement("span");
+    chip.className="member";
+    chip.textContent=name;
+    list.appendChild(chip);
+   });
+  }
+
+  item.append(title,list);
+  summary.appendChild(item);
+ });
+
+ const joined=departments.reduce((sum,d)=>sum+d.members.length,0);
+ document.getElementById("total").textContent=
+  "มีสมาชิกแล้ว "+joined+" / "+students.length+" คน";
 }
 
 function updateButton(){
-  submitButton.disabled=!(studentSelect.value&&selected);
+ submitButton.disabled=!(studentSelect.value&&selected);
 }
+
 studentSelect.addEventListener("change",updateButton);
 
 submitButton.addEventListener("click",()=>{
-  const name=studentSelect.value;
-  const dept=departments.find(d=>d.name===selected);
-  if(!name||!dept)return;
-  if(departments.some(d=>d.members.includes(name))){
-    showNotice("รายชื่อนี้ได้เลือกฝ่ายไปแล้ว");
-    return;
-  }
-  if(dept.members.length>=dept.capacity){
-    showNotice("ฝ่ายนี้เต็มแล้ว กรุณาเลือกฝ่ายอื่น");
-    return;
-  }
-  dept.members.push(name);
-  selected="";
-  studentSelect.value="";
-  showNotice("บันทึกการเลือกเรียบร้อยแล้ว ♡");
-  render();
-  updateButton();
+ const name=studentSelect.value;
+ const dept=departments.find(d=>d.name===selected);
+
+ if(!name||!dept)return;
+
+ if(departments.some(d=>d.members.includes(name))){
+  showNotice("รายชื่อนี้เลือกฝ่ายไปแล้ว");
+  return;
+ }
+
+ if(dept.members.length>=dept.capacity){
+  showNotice("ฝ่ายนี้เต็มแล้ว กรุณาเลือกฝ่ายอื่น");
+  return;
+ }
+
+ dept.members.push(name);
+ selected="";
+ studentSelect.value="";
+ showNotice("เลือกฝ่ายสำเร็จแล้ว ♡");
+ render();
+ updateButton();
 });
 
 function showNotice(message){
-  const notice=document.getElementById("notice");
-  notice.textContent=message;
-  notice.style.display="block";
+ const notice=document.getElementById("notice");
+ notice.textContent=message;
+ notice.style.display="block";
 }
+
 render();
 </script>
 </body>
