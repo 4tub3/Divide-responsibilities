@@ -6,263 +6,77 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Christmas Booth | M.4/3</title>
 <link href="https://fonts.googleapis.com/css2?family=Itim&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
 <style>
 :root {
-  --green: #245b43;
-  --green2: #397657;
-  --red: #b94343;
-  --cream: #fffaf0;
-  --gold: #e6b85c;
-  --ink: #35463b;
+  --green:#245b43;
+  --green2:#397657;
+  --red:#b94343;
+  --cream:#fffaf0;
+  --ink:#35463b;
 }
-
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  padding: 20px 14px 50px;
-  font-family: 'Prompt', sans-serif;
-  color: var(--ink);
-  background:
-    radial-gradient(circle at 10% 5%, #e9f2df 0, transparent 28%),
-    radial-gradient(circle at 90% 20%, #f8e8df 0, transparent 25%),
-    var(--cream);
+*{box-sizing:border-box}
+body{
+  margin:0;padding:20px 14px 50px;
+  font-family:'Prompt',sans-serif;color:var(--ink);
+  background:radial-gradient(circle at 10% 5%,#e9f2df 0,transparent 28%),
+  radial-gradient(circle at 90% 20%,#f8e8df 0,transparent 25%),var(--cream);
 }
-
-.container { max-width: 900px; margin: auto; }
-
-header {
-  text-align: center;
-  padding: 28px 16px;
-  background: var(--green);
-  color: white;
-  border-radius: 25px;
-  border: 4px solid #e5c879;
-  box-shadow: 0 7px 0 #d8c69a;
+.container{max-width:900px;margin:auto}
+header{
+  text-align:center;padding:28px 16px;background:var(--green);
+  color:white;border-radius:25px;border:4px solid #e5c879;
+  box-shadow:0 7px 0 #d8c69a
 }
-
-header h1 {
-  font-family: 'Itim', cursive;
-  font-size: clamp(30px, 7vw, 48px);
-  margin: 0 0 5px;
+header h1{font-family:'Itim',cursive;font-size:clamp(30px,7vw,48px);margin:0 0 5px}
+header p{margin:5px 0;font-size:14px}
+.decoration{font-size:25px;letter-spacing:8px;margin-bottom:8px}
+.panel{
+  background:white;border:2px solid #e9e1ce;border-radius:20px;
+  padding:20px;margin-top:20px;box-shadow:0 4px 12px #344b3810
 }
-
-header p { margin: 5px 0; font-size: 14px; }
-
-.decoration {
-  font-size: 25px;
-  letter-spacing: 8px;
-  margin-bottom: 8px;
+h2{font-family:'Itim',cursive;color:var(--green);font-size:26px;margin:0 0 14px}
+label{display:block;font-size:14px;font-weight:500;margin:12px 0 6px}
+input,select{
+  width:100%;padding:12px;border:1.5px solid #d9d9ce;
+  border-radius:12px;background:#fffefa;color:var(--ink);
+  font-family:'Prompt',sans-serif;font-size:14px
 }
-
-.panel {
-  background: white;
-  border: 2px solid #e9e1ce;
-  border-radius: 20px;
-  padding: 20px;
-  margin-top: 20px;
-  box-shadow: 0 4px 12px #344b3810;
+button{
+  border:0;border-radius:12px;padding:11px 16px;
+  font-family:'Prompt',sans-serif;font-size:14px;cursor:pointer
 }
-
-h2 {
-  font-family: 'Itim', cursive;
-  color: var(--green);
-  font-size: 26px;
-  margin: 0 0 14px;
-}
-
-label {
-  display: block;
-  font-size: 14px;
-  font-weight: 500;
-  margin: 12px 0 6px;
-}
-
-input, select {
-  width: 100%;
-  padding: 12px;
-  border: 1.5px solid #d9d9ce;
-  border-radius: 12px;
-  background: #fffefa;
-  color: var(--ink);
-  font-family: 'Prompt', sans-serif;
-  font-size: 14px;
-}
-
-button {
-  border: 0;
-  border-radius: 12px;
-  padding: 11px 16px;
-  font-family: 'Prompt', sans-serif;
-  font-size: 14px;
-  cursor: pointer;
-}
-
-button:disabled {
-  opacity: .45;
-  cursor: not-allowed;
-}
-
-.main {
-  background: var(--green);
-  color: white;
-  width: 100%;
-  margin-top: 14px;
-  font-weight: 600;
-}
-
-.main:active { transform: scale(.99); }
-
-.notice {
-  margin-top: 12px;
-  font-size: 13px;
-  line-height: 1.6;
-  white-space: pre-line;
-}
-
-.success { color: #26734c; }
-.error { color: #bd3d3d; }
-
-.department-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 13px;
-}
-
-.department {
-  border: 1.5px solid #e7dfcc;
-  border-radius: 17px;
-  padding: 15px;
-  background: #fffefa;
-}
-
-.department.full {
-  background: #f6f2ec;
-  opacity: .75;
-}
-
-.department h3 {
-  color: var(--green);
-  font-size: 16px;
-  margin: 0 0 7px;
-}
-
-.department p {
-  font-size: 12px;
-  line-height: 1.7;
-  margin: 7px 0;
-}
-
-.capacity {
-  font-weight: 600;
-  color: var(--red);
-  font-size: 13px;
-}
-
-.progress {
-  height: 8px;
-  border-radius: 20px;
-  background: #eee9dd;
-  overflow: hidden;
-  margin: 10px 0;
-}
-
-.progress span {
-  display: block;
-  height: 100%;
-  background: var(--green2);
-  border-radius: 20px;
-}
-
-.summary {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-}
-
-.summary-item {
-  padding: 13px;
-  border-radius: 13px;
-  background: #f5f4e9;
-  text-align: center;
-}
-
-.summary-item strong {
-  display: block;
-  font-size: 23px;
-  color: var(--green);
-}
-
-.summary-item span { font-size: 12px; }
-
-.admin-student {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 8px;
-  border-bottom: 1px solid #eee8dc;
-  padding: 12px 0;
-}
-
-.admin-student:last-child { border-bottom: 0; }
-
-.student-name {
-  font-size: 14px;
-  font-weight: 500;
-}
-
-.student-status {
-  color: #777;
-  font-size: 12px;
-}
-
-.admin-actions {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 8px;
-}
-
-.save-btn {
-  background: var(--green);
-  color: white;
-  padding: 10px 13px;
-}
-
-.logout-btn {
-  background: #f4e6e3;
-  color: #a53b3b;
-  margin-top: 10px;
-}
-
-.rule {
-  background: #f5f4e9;
-  border-radius: 13px;
-  padding: 12px;
-  font-size: 13px;
-  margin: 12px 0;
-}
-
-.small {
-  color: #777;
-  font-size: 12px;
-  line-height: 1.7;
-}
-
-footer {
-  text-align: center;
-  margin-top: 25px;
-  color: #888;
-  font-size: 12px;
-}
-
-@media (max-width: 480px) {
-  body { padding: 12px 10px 35px; }
-  .panel { padding: 15px; }
-  .department-grid { grid-template-columns: 1fr; }
+button:disabled{opacity:.45;cursor:not-allowed}
+.main{background:var(--green);color:white;width:100%;margin-top:14px;font-weight:600}
+.notice{margin-top:12px;font-size:13px;line-height:1.6;white-space:pre-line}
+.success{color:#26734c}.error{color:#bd3d3d}
+.department-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:13px}
+.department{border:1.5px solid #e7dfcc;border-radius:17px;padding:15px;background:#fffefa}
+.department.full{background:#f6f2ec;opacity:.75}
+.department h3{color:var(--green);font-size:16px;margin:0 0 7px}
+.department p{font-size:12px;line-height:1.7;margin:7px 0}
+.capacity{font-weight:600;color:var(--red);font-size:13px}
+.progress{height:8px;border-radius:20px;background:#eee9dd;overflow:hidden;margin:10px 0}
+.progress span{display:block;height:100%;background:var(--green2);border-radius:20px}
+.summary{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.summary-item{padding:13px;border-radius:13px;background:#f5f4e9;text-align:center}
+.summary-item strong{display:block;font-size:23px;color:var(--green)}
+.summary-item span{font-size:12px}
+.admin-student{display:grid;gap:8px;border-bottom:1px solid #eee8dc;padding:12px 0}
+.student-name{font-size:14px;font-weight:500}
+.student-status{color:#777;font-size:12px}
+.admin-actions{display:grid;grid-template-columns:1fr auto;gap:8px}
+.save-btn{background:var(--green);color:white;padding:10px 13px}
+.logout-btn{background:#f4e6e3;color:#a53b3b;margin-top:10px}
+.rule{background:#f5f4e9;border-radius:13px;padding:12px;font-size:13px;margin:12px 0}
+.small{color:#777;font-size:12px;line-height:1.7}
+footer{text-align:center;margin-top:25px;color:#888;font-size:12px}
+@media(max-width:480px){
+ body{padding:12px 10px 35px}
+ .panel{padding:15px}
+ .department-grid{grid-template-columns:1fr}
 }
 </style>
 </head>
-
 <body>
 <div class="container">
 
@@ -276,809 +90,526 @@ footer {
 <section class="panel">
   <h2>🎅 เลือกฝ่ายที่อยากทำ</h2>
   <p class="small">เลือกชื่อของตัวเองและเลือกฝ่ายที่สนใจได้คนละ 1 ฝ่าย หากเลือกแล้วจะไม่สามารถเลือกซ้ำได้</p>
-
   <label for="student">ชื่อ - นามสกุล</label>
-  <select id="student">
-    <option value="">กำลังโหลดรายชื่อ...</option>
-  </select>
-
+  <select id="student"><option value="">กำลังโหลดรายชื่อ...</option></select>
   <label for="department">เลือกฝ่าย</label>
-  <select id="department">
-    <option value="">เลือกฝ่ายที่ต้องการ</option>
-  </select>
-
+  <select id="department"><option value="">เลือกฝ่ายที่ต้องการ</option></select>
   <button class="main" id="submit">ยืนยันการเลือกฝ่าย</button>
   <div id="notice" class="notice"></div>
 </section>
 
 <section class="panel">
   <h2>🎁 ฝ่ายต่าง ๆ ของเรา</h2>
-  <div id="departments" class="department-grid">
-    กำลังโหลดข้อมูลฝ่าย...
-  </div>
+  <div id="departments" class="department-grid">กำลังโหลดข้อมูลฝ่าย...</div>
 </section>
 
 <section class="panel">
   <h2>⭐ ภาพรวมการแบ่งฝ่าย</h2>
-  <div id="summary" class="summary">
-    <div class="summary-item"><strong>...</strong><span>กำลังโหลด</span></div>
-  </div>
+  <div id="summary" class="summary">กำลังโหลด...</div>
   <div id="total" class="small" style="margin-top:12px"></div>
 </section>
 
-<!-- ADMIN -->
 <section class="panel">
   <h2>🔐 สำหรับแอดมิน</h2>
-
   <div id="adminLogin">
     <p class="small">เข้าสู่ระบบเพื่อดูรายชื่อทุกคนและจัดการการแบ่งฝ่าย</p>
-
     <label for="adminEmail">อีเมลแอดมิน</label>
     <input id="adminEmail" type="email" placeholder="กรอกอีเมลแอดมิน">
-
     <label for="adminPassword">รหัสผ่าน</label>
     <input id="adminPassword" type="password" placeholder="กรอกรหัสผ่าน">
-
     <button class="main" id="adminLoginButton">เข้าสู่ระบบแอดมิน</button>
   </div>
-
   <div id="adminPanel" style="display:none">
     <p class="success">เข้าสู่ระบบแอดมินแล้ว ♡</p>
     <button class="logout-btn" id="adminLogoutButton">ออกจากระบบ</button>
-
     <div class="rule">
       <strong>จัดการรายชื่อนักเรียน</strong>
       <p class="small">สามารถเปลี่ยนฝ่ายหรือเลือก “ยังไม่ได้เลือกฝ่าย” แล้วกดบันทึกได้</p>
     </div>
-
     <label for="adminSearch">ค้นหาชื่อนักเรียน</label>
     <input id="adminSearch" type="search" placeholder="พิมพ์ชื่อเพื่อค้นหา...">
-
     <div id="adminStats" class="rule"></div>
     <div id="adminStudents"></div>
   </div>
-
   <div id="adminMessage" class="notice"></div>
 </section>
 
 <footer>Made with ♡ by M.4/3 | Christmas Booth 2026</footer>
-
 </div>
 
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {
-  getFirestore,
-  collection,
-  doc,
-  onSnapshot,
-  runTransaction
+ getFirestore,collection,doc,onSnapshot,runTransaction
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-
 import {
-  getAuth,
-  signInAnonymously,
-  signInWithEmailAndPassword,
-  signOut,
-  onAuthStateChanged
+ getAuth,signInAnonymously,signInWithEmailAndPassword,signOut,onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 
-/* FIREBASE CONFIG */
-const firebaseConfig = {
-  apiKey: "AIzaSyDJNxZD6yWzsisc-y2knQgaG84P3qVfFXs",
-  authDomain: "divide-responsibilities.firebaseapp.com",
-  projectId: "divide-responsibilities",
-  storageBucket: "divide-responsibilities.firebasestorage.app",
-  messagingSenderId: "328153501523",
-  appId: "1:328153501523:web:6895b113524f43673b1ba6",
-  measurementId: "G-EZVY1JL16M"
+const firebaseConfig={
+ apiKey:"AIzaSyDJNxZD6yWzsisc-y2knQgaG84P3qVfFXs",
+ authDomain:"divide-responsibilities.firebaseapp.com",
+ projectId:"divide-responsibilities",
+ storageBucket:"divide-responsibilities.firebasestorage.app",
+ messagingSenderId:"328153501523",
+ appId:"1:328153501523:web:6895b113524f43673b1ba6",
+ measurementId:"G-EZVY1JL16M"
 };
 
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
-const auth = getAuth(app);
+const app=initializeApp(firebaseConfig);
+const db=getFirestore(app);
+const auth=getAuth(app);
+const ADMIN_UID="vtiQBEgxnieGM7rDOKW0BP075xA3";
 
-/* ADMIN UID */
-const ADMIN_UID = "vtiQBEgxnieGM7rDOKW0BP075xA3";
-
-/* STUDENTS */
-const students = [
-  "นายพาทิศ นิยม",
-  "นายวิชยุตม์ เพียรธัญญะการ",
-  "น.ส.ธนัสถา มณีฉาย",
-  "น.ส.ธัญชนก แสงสุข",
-  "น.ส.ปริยาภัทร เรืองอินทร์",
-  "น.ส.ปุณยาพร ยวงรัมย์",
-  "น.ส.พัชรีวรรณ ปรางทอง",
-  "นายกิตติภณ เค้าเจริญ",
-  "นายชุติเทพ เพ็ชรประดับ",
-  "นายปฐวี ปานอุทัย",
-  "น.ส.ศรันยรัตน์ สร้อยสนธิ์",
-  "น.ส.อนัญพร ชาติไกรบัญชา",
-  "นายชยณัฐ ช่างเจรจา",
-  "นายดัสกร แสนหลวง",
-  "นายนพดล วงษ์คํา",
-  "นายพัชรวัฒน์ กัณหา",
-  "นายแทนธนพัทธ์ ดีขุนทด",
-  "นายธนกร มีมาก",
-  "น.ส.มิญชญา วรรณทอง",
-  "นายกลวัชร อุ่นเมือง",
-  "นายธนกร ไกรรักษ์",
-  "น.ส.ณัชชา หมอนอิง",
-  "น.ส.ปาณิศา แปนใจ",
-  "นายเทวินทร์ ปานดำ",
-  "นายพระนาย รักษา",
-  "นายภูวณัฎฐ์ ฮุมโฮม",
-  "นายศิรวิทย์ มีมาเจริญดี",
-  "นายศิวพัชร์ บัวเถื่อน",
-  "นายอิสเรศ พรหมอินทร์",
-  "นายเอกศิษฏ์ สวัสดิพันธ์",
-  "น.ส.จิราธิป ขวัญพงษ์",
-  "น.ส.ชนัญชิตา ปานดำ",
-  "น.ส.ภัทรณิชานันท์ พุ่มยิ้ม",
-  "นายเชิดศักดิ์ อภิชาติ",
-  "น.ส.นันท์นภัส สุสดี",
-  "น.ส.รติมา กล้ากสิกิจ",
-  "น.ส.อาภัสรา ศรีเดช",
-  "น.ส.อาภาภัทร พูลเพิ่ม",
-  "น.ส.ปิ่นมณี ดีเคน"
+const students=[
+"นายพาทิศ นิยม",
+"นายวิชยุตม์ เพียรธัญญะการ",
+"น.ส.ธนัสถา มณีฉาย",
+"น.ส.ธัญชนก แสงสุข",
+"น.ส.ปริยาภัทร เรืองอินทร์",
+"น.ส.ปุณยาพร ยวงรัมย์",
+"น.ส.พัชรีวรรณ ปรางทอง",
+"นายกิตติภณ เค้าเจริญ",
+"นายชุติเทพ เพ็ชรประดับ",
+"นายปฐวี ปานอุทัย",
+"น.ส.ศรันยรัตน์ สร้อยสนธิ์",
+"น.ส.อนัญพร ชาติไกรบัญชา",
+"นายชยณัฐ ช่างเจรจา",
+"นายดัสกร แสนหลวง",
+"นายนพดล วงษ์คํา",
+"นายพัชรวัฒน์ กัณหา",
+"นายแทนธนพัทธ์ ดีขุนทด",
+"นายธนกร มีมาก",
+"น.ส.มิญชญา วรรณทอง",
+"นายกลวัชร อุ่นเมือง",
+"นายธนกร ไกรรักษ์",
+"น.ส.ณัชชา หมอนอิง",
+"น.ส.ปาณิศา แปนใจ",
+"นายเทวินทร์ ปานดำ",
+"นายพระนาย รักษา",
+"นายภูวณัฎฐ์ ฮุมโฮม",
+"นายศิรวิทย์ มีมาเจริญดี",
+"นายศิวพัชร์ บัวเถื่อน",
+"นายอิสเรศ พรหมอินทร์",
+"นายเอกศิษฏ์ สวัสดิพันธ์",
+"น.ส.จิราธิป ขวัญพงษ์",
+"น.ส.ชนัญชิตา ปานดำ",
+"น.ส.ภัทรณิชานันท์ พุ่มยิ้ม",
+"นายเชิดศักดิ์ อภิชาติ",
+"น.ส.นันท์นภัส สุสดี",
+"น.ส.รติมา กล้ากสิกิจ",
+"น.ส.อาภัสรา ศรีเดช",
+"น.ส.อาภาภัทร พูลเพิ่ม",
+"น.ส.ปิ่นมณี ดีเคน"
 ];
 
-const studentIds = students.map((name, index) =>
-  "student" + String(index + 1).padStart(3, "0")
-);
+const studentIds=students.map((_,i)=>"student"+String(i+1).padStart(3,"0"));
 
-/* DEPARTMENTS */
-const departmentInfo = {
-  coordination: {
-    name: "ฝ่ายประสานงานและควบคุมงาน",
-    capacity: 2,
-    duties: [
-      "ดูแลภาพรวมของร้าน",
-      "ประสานงานระหว่างแต่ละฝ่าย",
-      "ตรวจสอบความเรียบร้อยและแก้ไขปัญหา",
-      "ควบคุมการทำงานให้เป็นไปตามแผน"
-    ]
-  },
-
-  finance: {
-    name: "ฝ่ายการเงินและบัญชี",
-    capacity: 2,
-    duties: [
-      "วางแผนงบประมาณ",
-      "บันทึกรายรับและรายจ่าย",
-      "สรุปยอดเงินและกำไรหลังจบงาน"
-    ]
-  },
-
-  purchasing: {
-    name: "ฝ่ายจัดซื้อและจัดเตรียมอุปกรณ์",
-    capacity: 3,
-    duties: [
-      "จัดซื้อวัตถุดิบและเครื่องปรุง",
-      "จัดซื้อแก้ว ถ้วย ช้อน หลอด และอุปกรณ์ต่าง ๆ",
-      "จัดซื้อของตกแต่งร้าน",
-      "ตรวจสอบจำนวนสิ่งของให้เพียงพอ"
-    ]
-  },
-
-  decoration: {
-    name: "ฝ่ายตกแต่งร้านและออกแบบ",
-    capacity: 6,
-    duties: [
-      "ออกแบบและทำป้ายร้าน",
-      "ทำป้ายเมนูและป้ายราคา",
-      "ตกแต่งซุ้ม"
-    ]
-  },
-
-  tteokbokki: {
-    name: "ฝ่ายทำต๊อกบกกี",
-    capacity: 3,
-    duties: [
-      "ล้างและหั่นวัตถุดิบ",
-      "ลวกวัตถุดิบและเตรียมใส่ภาชนะก่อนเริ่มขาย",
-      "ปรุงน้ำซุปและส่วนผสม",
-      "ตักน้ำซุปใส่ถ้วย"
-    ]
-  },
-
-  drinks: {
-    name: "ฝ่ายเครื่องดื่ม",
-    capacity: 2,
-    duties: [
-      "เตรียมน้ำแข็งและแตงโมใส่แก้ว",
-      "เทนมและสไปรท์",
-      "จัดเตรียมเครื่องดื่มให้พร้อมเสิร์ฟ"
-    ]
-  },
-
-  orders: {
-    name: "ฝ่ายรับออร์เดอร์",
-    capacity: 2,
-    duties: [
-      "รับออร์เดอร์จากลูกค้า",
-      "แยกผู้รับออร์เดอร์น้ำและต๊อกบกกี",
-      "แจ้งรายการอาหารให้ฝ่ายทำอาหาร"
-    ]
-  },
-
-  service: {
-    name: "ฝ่ายบริการและประชาสัมพันธ์",
-    capacity: 6,
-    duties: [
-      "ประชาสัมพันธ์และเรียกลูกค้า",
-      "แนะนำเมนูและราคา",
-      "แจ้งวิธีรับคิวให้ลูกค้า",
-      "ส่งอาหารและเครื่องดื่มให้ลูกค้า",
-      "จัดระเบียบแถวลูกค้า",
-      "รับเงินสดและสแกนจ่าย ทอนเงินและตรวจสอบยอดเงิน"
-    ]
-  },
-
-  cleaning: {
-    name: "ฝ่ายจัดการพื้นที่และทำความสะอาด",
-    capacity: 13,
-    duties: [
-      "ดูแลความสะอาดบริเวณร้าน",
-      "เก็บขยะและดูแลพื้นที่",
-      "เติมวัตถุดิบและอุปกรณ์ที่ขาด",
-      "จัดเตรียมของจากพื้นที่สำรอง",
-      "เก็บอุปกรณ์และทำความสะอาดหลังจบงาน",
-      "แบ่งทีมย่อยดูแลพื้นที่และช่วยเหลือฝ่ายอื่นตามความเหมาะสม"
-    ]
-  }
+const departmentInfo={
+ coordination:{name:"ฝ่ายประสานงานและควบคุมงาน",capacity:2,duties:[
+ "ดูแลภาพรวมของร้าน","ประสานงานระหว่างแต่ละฝ่าย",
+ "ตรวจสอบความเรียบร้อยและแก้ไขปัญหา","ควบคุมการทำงานให้เป็นไปตามแผน"
+ ]},
+ finance:{name:"ฝ่ายการเงินและบัญชี",capacity:2,duties:[
+ "วางแผนงบประมาณ","บันทึกรายรับและรายจ่าย",
+ "สรุปยอดเงินและกำไรหลังจบงาน"
+ ]},
+ purchasing:{name:"ฝ่ายจัดซื้อและจัดเตรียมอุปกรณ์",capacity:3,duties:[
+ "จัดซื้อวัตถุดิบและเครื่องปรุง",
+ "จัดซื้อแก้ว ถ้วย ช้อน หลอด และอุปกรณ์ต่าง ๆ",
+ "จัดซื้อของตกแต่งร้าน","ตรวจสอบจำนวนสิ่งของให้เพียงพอ"
+ ]},
+ decoration:{name:"ฝ่ายตกแต่งร้านและออกแบบ",capacity:6,duties:[
+ "ออกแบบและทำป้ายร้าน","ทำป้ายเมนูและป้ายราคา","ตกแต่งซุ้ม"
+ ]},
+ tteokbokki:{name:"ฝ่ายทำต๊อกบกกี",capacity:4,duties:[
+ "ล้างและหั่นวัตถุดิบ",
+ "ลวกวัตถุดิบและเตรียมใส่ภาชนะก่อนเริ่มขาย",
+ "ปรุงน้ำซุปและส่วนผสม","ตักน้ำซุปใส่ถ้วย"
+ ]},
+ drinks:{name:"ฝ่ายเครื่องดื่ม",capacity:4,duties:[
+ "เตรียมน้ำแข็งและแตงโมใส่แก้ว",
+ "เทนมและสไปรท์","จัดเตรียมเครื่องดื่มให้พร้อมเสิร์ฟ"
+ ]},
+ orders:{name:"ฝ่ายรับออร์เดอร์",capacity:2,duties:[
+ "รับออร์เดอร์จากลูกค้า",
+ "แยกผู้รับออร์เดอร์น้ำและต๊อกบกกี",
+ "แจ้งรายการอาหารให้ฝ่ายทำอาหาร"
+ ]},
+ service:{name:"ฝ่ายบริการและประชาสัมพันธ์",capacity:6,duties:[
+ "ประชาสัมพันธ์และเรียกลูกค้า","แนะนำเมนูและราคา",
+ "แจ้งวิธีรับคิวให้ลูกค้า","ส่งอาหารและเครื่องดื่มให้ลูกค้า",
+ "จัดระเบียบแถวลูกค้า",
+ "รับเงินสดและสแกนจ่าย ทอนเงินและตรวจสอบยอดเงิน"
+ ]},
+ cleaning:{name:"ฝ่ายจัดการพื้นที่และทำความสะอาด",capacity:10,duties:[
+ "ดูแลความสะอาดบริเวณร้าน","เก็บขยะและดูแลพื้นที่",
+ "เติมวัตถุดิบและอุปกรณ์ที่ขาด","จัดเตรียมของจากพื้นที่สำรอง",
+ "เก็บอุปกรณ์และทำความสะอาดหลังจบงาน",
+ "แบ่งทีมย่อยดูแลพื้นที่และช่วยเหลือฝ่ายอื่นตามความเหมาะสม"
+ ]}
 };
 
-const departmentOrder = [
-  "coordination",
-  "finance",
-  "purchasing",
-  "decoration",
-  "tteokbokki",
-  "drinks",
-  "orders",
-  "service",
-  "cleaning"
+const departmentOrder=[
+ "coordination","finance","purchasing","decoration",
+ "tteokbokki","drinks","orders","service","cleaning"
 ];
 
-/* STATE */
-let departments = {};
-let assignments = {};
-let isAdmin = false;
+let departments={};
+let assignments={};
+let isAdmin=false;
 
-const studentSelect = document.getElementById("student");
-const departmentSelect = document.getElementById("department");
-const submitButton = document.getElementById("submit");
-const notice = document.getElementById("notice");
+const studentSelect=document.getElementById("student");
+const departmentSelect=document.getElementById("department");
+const submitButton=document.getElementById("submit");
+const notice=document.getElementById("notice");
+const adminLogin=document.getElementById("adminLogin");
+const adminPanel=document.getElementById("adminPanel");
+const adminMessage=document.getElementById("adminMessage");
+const adminStudents=document.getElementById("adminStudents");
+const adminStats=document.getElementById("adminStats");
 
-const adminLogin = document.getElementById("adminLogin");
-const adminPanel = document.getElementById("adminPanel");
-const adminMessage = document.getElementById("adminMessage");
-const adminStudents = document.getElementById("adminStudents");
-const adminStats = document.getElementById("adminStats");
-
-/* HELPERS */
-function showNotice(message, type = "") {
-  notice.className = "notice " + type;
-  notice.textContent = message;
+function showNotice(message,type=""){
+ notice.className="notice "+type;
+ notice.textContent=message;
+}
+function showAdminMessage(message,type=""){
+ adminMessage.className="notice "+type;
+ adminMessage.textContent=message;
+}
+function departmentName(id){
+ return departmentInfo[id]?.name||"ไม่พบข้อมูลฝ่าย";
+}
+function getAssignedDepartment(id){
+ return assignments[id]?.departmentId||"";
 }
 
-function showAdminMessage(message, type = "") {
-  adminMessage.className = "notice " + type;
-  adminMessage.textContent = message;
+function renderStudentOptions(){
+ studentSelect.innerHTML='<option value="">เลือกชื่อของตัวเอง</option>';
+ students.forEach((name,index)=>{
+  const id=studentIds[index];
+  const assigned=getAssignedDepartment(id);
+  const option=document.createElement("option");
+  option.value=id;
+  option.textContent=assigned?name+" (เลือกฝ่ายแล้ว)":name;
+  option.disabled=!!assigned;
+  studentSelect.appendChild(option);
+ });
 }
 
-function departmentName(id) {
-  return departmentInfo[id]?.name || "ไม่พบข้อมูลฝ่าย";
+function renderDepartmentOptions(){
+ departmentSelect.innerHTML='<option value="">เลือกฝ่ายที่ต้องการ</option>';
+ departmentOrder.forEach(id=>{
+  const info=departmentInfo[id];
+  const data=departments[id];
+  if(!data)return;
+  const count=(data.memberIds||[]).length;
+  const full=count>=info.capacity;
+  const option=document.createElement("option");
+  option.value=id;
+  option.disabled=full;
+  option.textContent=info.name+" ("+count+"/"+info.capacity+
+   (full?" เต็มแล้ว":" ว่าง")+")";
+  departmentSelect.appendChild(option);
+ });
 }
 
-function getAssignedDepartment(studentId) {
-  return assignments[studentId]?.departmentId || "";
-}
-
-/* INITIAL STUDENT OPTIONS */
-function renderStudentOptions() {
-  studentSelect.innerHTML = '<option value="">เลือกชื่อของตัวเอง</option>';
-
-  students.forEach((name, index) => {
-    const id = studentIds[index];
-    const option = document.createElement("option");
-    option.value = id;
-
-    const assigned = getAssignedDepartment(id);
-    option.textContent = assigned
-      ? name + " (เลือกฝ่ายแล้ว)"
-      : name;
-
-    option.disabled = !!assigned;
-    studentSelect.appendChild(option);
+function renderDepartments(){
+ const container=document.getElementById("departments");
+ if(Object.keys(departments).length===0){
+  container.textContent="กำลังโหลดข้อมูลฝ่าย...";
+  return;
+ }
+ container.innerHTML="";
+ departmentOrder.forEach(id=>{
+  const info=departmentInfo[id];
+  const data=departments[id];
+  if(!data)return;
+  const count=(data.memberIds||[]).length;
+  const percent=Math.min(100,count/info.capacity*100);
+  const full=count>=info.capacity;
+  const card=document.createElement("div");
+  card.className="department"+(full?" full":"");
+  const title=document.createElement("h3");
+  title.textContent=(full?"🔒 ":"🎄 ")+info.name;
+  card.appendChild(title);
+  const capacity=document.createElement("div");
+  capacity.className="capacity";
+  capacity.textContent=full?"เต็มแล้ว "+count+"/"+info.capacity+" คน":
+   "ว่าง "+(info.capacity-count)+" ที่ ("+count+"/"+info.capacity+")";
+  card.appendChild(capacity);
+  const progress=document.createElement("div");
+  progress.className="progress";
+  const bar=document.createElement("span");
+  bar.style.width=percent+"%";
+  progress.appendChild(bar);
+  card.appendChild(progress);
+  const dutyTitle=document.createElement("p");
+  dutyTitle.innerHTML="<strong>หน้าที่รับผิดชอบ</strong>";
+  card.appendChild(dutyTitle);
+  const list=document.createElement("ul");
+  list.style.paddingLeft="19px";
+  list.style.margin="5px 0";
+  info.duties.forEach(duty=>{
+   const li=document.createElement("li");
+   li.textContent=duty;
+   li.style.fontSize="12px";
+   li.style.lineHeight="1.7";
+   list.appendChild(li);
   });
+  card.appendChild(list);
+  container.appendChild(card);
+ });
+ renderDepartmentOptions();
+ renderSummary();
 }
 
-/* DEPARTMENT SELECT */
-function renderDepartmentOptions() {
-  departmentSelect.innerHTML =
-    '<option value="">เลือกฝ่ายที่ต้องการ</option>';
+function renderSummary(){
+ let totalAssigned=0,totalCapacity=0;
+ departmentOrder.forEach(id=>{
+  const data=departments[id];
+  if(!data)return;
+  totalAssigned+=(data.memberIds||[]).length;
+  totalCapacity+=departmentInfo[id].capacity;
+ });
+ const unassigned=students.length-totalAssigned;
+ document.getElementById("summary").innerHTML=`
+  <div class="summary-item"><strong>${totalAssigned}</strong><span>เลือกฝ่ายแล้ว</span></div>
+  <div class="summary-item"><strong>${unassigned}</strong><span>ยังไม่ได้เลือก</span></div>
+  <div class="summary-item"><strong>${totalCapacity}</strong><span>จำนวนที่รับทั้งหมด</span></div>
+  <div class="summary-item"><strong>${departmentOrder.length}</strong><span>จำนวนฝ่าย</span></div>`;
+ document.getElementById("total").textContent=
+  "นักเรียนทั้งหมด "+students.length+" คน | เลือกฝ่ายแล้ว "+
+  totalAssigned+" คน | ยังว่าง "+unassigned+" คน";
+}
 
-  departmentOrder.forEach(id => {
-    const info = departmentInfo[id];
-    const data = departments[id];
-
-    if (!data) return;
-
-    const count = (data.memberIds || []).length;
-    const full = count >= info.capacity;
-
-    const option = document.createElement("option");
-    option.value = id;
-    option.disabled = full;
-    option.textContent =
-      info.name + " (" + count + "/" + info.capacity +
-      (full ? " เต็มแล้ว" : " ว่าง") + ")";
-
-    departmentSelect.appendChild(option);
+submitButton.addEventListener("click",async()=>{
+ const studentId=studentSelect.value;
+ const departmentId=departmentSelect.value;
+ if(!studentId||!departmentId){
+  showNotice("กรุณาเลือกชื่อและฝ่ายให้ครบก่อนนะ 🎄","error");
+  return;
+ }
+ const index=studentIds.indexOf(studentId);
+ const studentName=students[index];
+ submitButton.disabled=true;
+ showNotice("กำลังบันทึกข้อมูล...");
+ try{
+  await runTransaction(db,async transaction=>{
+   const assignmentRef=doc(db,"assignments",studentId);
+   const departmentRef=doc(db,"departments",departmentId);
+   const assignmentSnap=await transaction.get(assignmentRef);
+   const departmentSnap=await transaction.get(departmentRef);
+   if(!departmentSnap.exists())throw new Error("ไม่พบข้อมูลฝ่ายนี้");
+   if(assignmentSnap.exists()&&assignmentSnap.data().departmentId)
+    throw new Error("ชื่อนี้เลือกฝ่ายไปแล้ว");
+   const data=departmentSnap.data();
+   const ids=data.memberIds||[];
+   const names=data.memberNames||[];
+   if(ids.includes(studentId))throw new Error("รายชื่อนี้อยู่ในฝ่ายแล้ว");
+   if(ids.length>=data.capacity)throw new Error("ฝ่ายนี้เต็มแล้ว กรุณาเลือกฝ่ายอื่น");
+   transaction.update(departmentRef,{
+    memberIds:[...ids,studentId],
+    memberNames:[...names,studentName],
+    count:ids.length+1
+   });
+   transaction.set(assignmentRef,{name:studentName,departmentId});
   });
-}
-
-/* DEPARTMENT CARDS */
-function renderDepartments() {
-  const container = document.getElementById("departments");
-
-  if (Object.keys(departments).length === 0) {
-    container.textContent = "กำลังโหลดข้อมูลฝ่าย...";
-    return;
-  }
-
-  container.innerHTML = "";
-
-  departmentOrder.forEach(id => {
-    const info = departmentInfo[id];
-    const data = departments[id];
-
-    if (!data) return;
-
-    const count = (data.memberIds || []).length;
-    const percent = Math.min(100, (count / info.capacity) * 100);
-    const full = count >= info.capacity;
-
-    const card = document.createElement("div");
-    card.className = "department" + (full ? " full" : "");
-
-    const title = document.createElement("h3");
-    title.textContent = (full ? "🔒 " : "🎄 ") + info.name;
-    card.appendChild(title);
-
-    const capacity = document.createElement("div");
-    capacity.className = "capacity";
-    capacity.textContent = full
-      ? "เต็มแล้ว " + count + "/" + info.capacity + " คน"
-      : "ว่าง " + (info.capacity - count) + " ที่ (" +
-        count + "/" + info.capacity + ")";
-    card.appendChild(capacity);
-
-    const progress = document.createElement("div");
-    progress.className = "progress";
-
-    const bar = document.createElement("span");
-    bar.style.width = percent + "%";
-    progress.appendChild(bar);
-    card.appendChild(progress);
-
-    const dutyTitle = document.createElement("p");
-    dutyTitle.innerHTML = "<strong>หน้าที่รับผิดชอบ</strong>";
-    card.appendChild(dutyTitle);
-
-    const dutyList = document.createElement("ul");
-    dutyList.style.paddingLeft = "19px";
-    dutyList.style.margin = "5px 0";
-
-    info.duties.forEach(duty => {
-      const li = document.createElement("li");
-      li.textContent = duty;
-      li.style.fontSize = "12px";
-      li.style.lineHeight = "1.7";
-      dutyList.appendChild(li);
-    });
-
-    card.appendChild(dutyList);
-    container.appendChild(card);
-  });
-
-  renderDepartmentOptions();
-  renderSummary();
-}
-
-/* SUMMARY */
-function renderSummary() {
-  let totalAssigned = 0;
-  let totalCapacity = 0;
-
-  departmentOrder.forEach(id => {
-    const info = departmentInfo[id];
-    const data = departments[id];
-    if (!data) return;
-
-    totalAssigned += (data.memberIds || []).length;
-    totalCapacity += info.capacity;
-  });
-
-  const unassigned = students.length - totalAssigned;
-
-  document.getElementById("summary").innerHTML = `
-    <div class="summary-item">
-      <strong>${totalAssigned}</strong>
-      <span>เลือกฝ่ายแล้ว</span>
-    </div>
-    <div class="summary-item">
-      <strong>${unassigned}</strong>
-      <span>ยังไม่ได้เลือก</span>
-    </div>
-    <div class="summary-item">
-      <strong>${totalCapacity}</strong>
-      <span>จำนวนที่รับทั้งหมด</span>
-    </div>
-    <div class="summary-item">
-      <strong>${departmentOrder.length}</strong>
-      <span>จำนวนฝ่าย</span>
-    </div>
-  `;
-
-  document.getElementById("total").textContent =
-    "นักเรียนทั้งหมด " + students.length +
-    " คน | เลือกฝ่ายแล้ว " + totalAssigned +
-    " คน | ยังว่าง " + unassigned + " คน";
-}
-
-/* STUDENT SUBMISSION */
-submitButton.addEventListener("click", async () => {
-  const studentId = studentSelect.value;
-  const departmentId = departmentSelect.value;
-
-  if (!studentId || !departmentId) {
-    showNotice("กรุณาเลือกชื่อและฝ่ายให้ครบก่อนนะ 🎄", "error");
-    return;
-  }
-
-  const index = studentIds.indexOf(studentId);
-  const studentName = students[index];
-
-  submitButton.disabled = true;
-  showNotice("กำลังบันทึกข้อมูล...");
-
-  try {
-    await runTransaction(db, async transaction => {
-      const assignmentRef = doc(db, "assignments", studentId);
-      const departmentRef = doc(db, "departments", departmentId);
-
-      const assignmentSnap = await transaction.get(assignmentRef);
-      const departmentSnap = await transaction.get(departmentRef);
-
-      if (!departmentSnap.exists()) {
-        throw new Error("ไม่พบข้อมูลฝ่ายนี้");
-      }
-
-      if (
-        assignmentSnap.exists() &&
-        assignmentSnap.data().departmentId
-      ) {
-        throw new Error("ชื่อนี้เลือกฝ่ายไปแล้ว");
-      }
-
-      const data = departmentSnap.data();
-      const memberIds = data.memberIds || [];
-      const memberNames = data.memberNames || [];
-
-      if (memberIds.includes(studentId)) {
-        throw new Error("รายชื่อนี้อยู่ในฝ่ายแล้ว");
-      }
-
-      if (memberIds.length >= data.capacity) {
-        throw new Error("ฝ่ายนี้เต็มแล้ว กรุณาเลือกฝ่ายอื่น");
-      }
-
-      transaction.update(departmentRef, {
-        memberIds: [...memberIds, studentId],
-        memberNames: [...memberNames, studentName],
-        count: memberIds.length + 1
-      });
-
-      transaction.set(assignmentRef, {
-        name: studentName,
-        departmentId: departmentId
-      });
-    });
-
-    showNotice("เลือกฝ่ายสำเร็จแล้ว! Merry Christmas 🎄", "success");
-    studentSelect.value = "";
-    departmentSelect.value = "";
-
-  } catch (error) {
-    console.error(error);
-    showNotice(error.message || "บันทึกข้อมูลไม่สำเร็จ กรุณาลองใหม่", "error");
-  } finally {
-    submitButton.disabled = false;
-  }
+  showNotice("เลือกฝ่ายสำเร็จแล้ว! Merry Christmas 🎄","success");
+  studentSelect.value="";
+  departmentSelect.value="";
+ }catch(error){
+  console.error(error);
+  showNotice(error.message||"บันทึกข้อมูลไม่สำเร็จ กรุณาลองใหม่","error");
+ }finally{
+  submitButton.disabled=false;
+ }
 });
 
-/* ADMIN LOGIN */
-document.getElementById("adminLoginButton").addEventListener("click", async () => {
-  const email = document.getElementById("adminEmail").value.trim();
-  const password = document.getElementById("adminPassword").value;
-
-  if (!email || !password) {
-    showAdminMessage("กรุณากรอกอีเมลและรหัสผ่าน", "error");
-    return;
+document.getElementById("adminLoginButton").addEventListener("click",async()=>{
+ const email=document.getElementById("adminEmail").value.trim();
+ const password=document.getElementById("adminPassword").value;
+ if(!email||!password){
+  showAdminMessage("กรุณากรอกอีเมลและรหัสผ่าน","error");
+  return;
+ }
+ showAdminMessage("กำลังเข้าสู่ระบบ...");
+ try{
+  const result=await signInWithEmailAndPassword(auth,email,password);
+  if(result.user.uid!==ADMIN_UID){
+   await signOut(auth);
+   await signInAnonymously(auth);
+   showAdminMessage("บัญชีนี้ไม่มีสิทธิ์เป็นแอดมิน","error");
+   return;
   }
+  showAdminMessage("เข้าสู่ระบบสำเร็จแล้ว ♡","success");
+  document.getElementById("adminPassword").value="";
+ }catch(error){
+  console.error(error);
+  showAdminMessage("เข้าสู่ระบบไม่สำเร็จ กรุณาตรวจสอบอีเมลและรหัสผ่าน","error");
+ }
+});
 
-  showAdminMessage("กำลังเข้าสู่ระบบ...");
+document.getElementById("adminLogoutButton").addEventListener("click",async()=>{
+ try{
+  await signOut(auth);
+  await signInAnonymously(auth);
+  showAdminMessage("ออกจากระบบแอดมินแล้ว");
+ }catch(error){
+  console.error(error);
+  showAdminMessage("ออกจากระบบไม่สำเร็จ","error");
+ }
+});
 
-  try {
-    const result = await signInWithEmailAndPassword(auth, email, password);
+function renderAdmin(){
+ if(!isAdmin)return;
+ const search=document.getElementById("adminSearch").value.trim().toLowerCase();
+ let assignedCount=0;
+ let html="";
+ students.forEach((name,index)=>{
+  const id=studentIds[index];
+  const current=getAssignedDepartment(id);
+  if(current)assignedCount++;
+  if(!name.toLowerCase().includes(search))return;
+  const options=[
+   '<option value="">ยังไม่ได้เลือกฝ่าย</option>',
+   ...departmentOrder.map(departmentId=>
+    `<option value="${departmentId}" ${current===departmentId?"selected":""}>${departmentName(departmentId)}</option>`)
+  ].join("");
+  const status=current?departmentName(current):"ยังไม่ได้เลือกฝ่าย";
+  html+=`<div class="admin-student">
+   <div class="student-name">${index+1}. ${name}</div>
+   <div class="student-status">ปัจจุบัน: ${status}</div>
+   <div class="admin-actions">
+    <select id="admin-select-${id}">${options}</select>
+    <button class="save-btn" data-student="${id}">บันทึก</button>
+   </div>
+  </div>`;
+ });
+ adminStats.innerHTML=`<strong>ภาพรวมรายชื่อ</strong><br>
+  นักเรียนทั้งหมด ${students.length} คน<br>
+  เลือกฝ่ายแล้ว ${assignedCount} คน<br>
+  ยังไม่ได้เลือก ${students.length-assignedCount} คน`;
+ adminStudents.innerHTML=html||"ไม่พบรายชื่อที่ค้นหา";
+ adminStudents.querySelectorAll(".save-btn").forEach(button=>{
+  button.addEventListener("click",()=>{
+   const id=button.dataset.student;
+   const select=document.getElementById("admin-select-"+id);
+   saveAdminAssignment(id,select.value,button);
+  });
+ });
+}
 
-    if (result.user.uid !== ADMIN_UID) {
-      await signOut(auth);
-      await signInAnonymously(auth);
-      showAdminMessage("บัญชีนี้ไม่มีสิทธิ์เป็นแอดมิน", "error");
-      return;
+async function saveAdminAssignment(studentId,targetId,button){
+ const index=studentIds.indexOf(studentId);
+ if(index<0)return;
+ const studentName=students[index];
+ button.disabled=true;
+ showAdminMessage("กำลังบันทึกการเปลี่ยนแปลง...");
+ try{
+  await runTransaction(db,async transaction=>{
+   const assignmentRef=doc(db,"assignments",studentId);
+   const assignmentSnap=await transaction.get(assignmentRef);
+   const oldId=assignmentSnap.exists()?assignmentSnap.data().departmentId||"":"";
+   if(oldId===targetId)return;
+
+   let oldRef=null,oldSnap=null,newRef=null,newSnap=null;
+   if(oldId){
+    oldRef=doc(db,"departments",oldId);
+    oldSnap=await transaction.get(oldRef);
+    if(!oldSnap.exists())throw new Error("ไม่พบข้อมูลฝ่ายเดิม");
+   }
+   if(targetId){
+    newRef=doc(db,"departments",targetId);
+    newSnap=await transaction.get(newRef);
+    if(!newSnap.exists())throw new Error("ไม่พบข้อมูลฝ่ายใหม่");
+   }
+   if(targetId&&newSnap){
+    const data=newSnap.data();
+    const ids=data.memberIds||[];
+    if(!ids.includes(studentId)&&ids.length>=data.capacity)
+     throw new Error("ฝ่ายที่เลือกเต็มแล้ว");
+   }
+
+   if(oldId&&oldSnap){
+    const data=oldSnap.data();
+    const ids=data.memberIds||[];
+    const names=data.memberNames||[];
+    const remainingIds=ids.filter(id=>id!==studentId);
+    const remainingNames=names.filter((_,i)=>ids[i]!==studentId);
+    transaction.update(oldRef,{
+     memberIds:remainingIds,
+     memberNames:remainingNames,
+     count:remainingIds.length
+    });
+   }
+   if(targetId&&newSnap){
+    const data=newSnap.data();
+    const ids=data.memberIds||[];
+    const names=data.memberNames||[];
+    if(!ids.includes(studentId)){
+     transaction.update(newRef,{
+      memberIds:[...ids,studentId],
+      memberNames:[...names,studentName],
+      count:ids.length+1
+     });
     }
+    transaction.set(assignmentRef,{name:studentName,departmentId:targetId});
+   }else{
+    transaction.delete(assignmentRef);
+   }
+  });
+  showAdminMessage("บันทึกการเปลี่ยนแปลงสำเร็จแล้ว ♡","success");
+ }catch(error){
+  console.error(error);
+  showAdminMessage(error.message||"บันทึกไม่สำเร็จ","error");
+ }finally{
+  button.disabled=false;
+ }
+}
 
-    showAdminMessage("เข้าสู่ระบบสำเร็จแล้ว ♡", "success");
-    document.getElementById("adminPassword").value = "";
+document.getElementById("adminSearch").addEventListener("input",renderAdmin);
 
-  } catch (error) {
-    console.error(error);
-    showAdminMessage("เข้าสู่ระบบไม่สำเร็จ กรุณาตรวจสอบอีเมลและรหัสผ่าน", "error");
-  }
+onAuthStateChanged(auth,user=>{
+ isAdmin=!!user&&user.uid===ADMIN_UID;
+ adminLogin.style.display=isAdmin?"none":"block";
+ adminPanel.style.display=isAdmin?"block":"none";
+ if(isAdmin)renderAdmin();
 });
 
-/* ADMIN LOGOUT */
-document.getElementById("adminLogoutButton").addEventListener("click", async () => {
-  try {
-    await signOut(auth);
-    await signInAnonymously(auth);
-    showAdminMessage("ออกจากระบบแอดมินแล้ว");
-  } catch (error) {
-    console.error(error);
-    showAdminMessage("ออกจากระบบไม่สำเร็จ", "error");
-  }
-});
+function startListeners(){
+ onSnapshot(collection(db,"departments"),snapshot=>{
+  departments={};
+  snapshot.forEach(item=>departments[item.id]=item.data());
+  renderDepartments();
+  renderStudentOptions();
+  renderAdmin();
+ },error=>{
+  console.error("Departments error:",error);
+  document.getElementById("departments").textContent=
+   "โหลดข้อมูลแต่ละฝ่ายไม่สำเร็จ: "+error.message;
+ });
 
-/* ADMIN DASHBOARD */
-function renderAdmin() {
-  if (!isAdmin) return;
-
-  const search = document.getElementById("adminSearch").value
-    .trim()
-    .toLowerCase();
-
-  let assignedCount = 0;
-  let html = "";
-
-  students.forEach((name, index) => {
-    const id = studentIds[index];
-    const currentDepartment = getAssignedDepartment(id);
-
-    if (currentDepartment) assignedCount++;
-
-    if (!name.toLowerCase().includes(search)) return;
-
-    const options = [
-      `<option value="">ยังไม่ได้เลือกฝ่าย</option>`,
-      ...departmentOrder.map(departmentId => {
-        const selected = currentDepartment === departmentId ? "selected" : "";
-        return `<option value="${departmentId}" ${selected}>${departmentName(departmentId)}</option>`;
-      })
-    ].join("");
-
-    const status = currentDepartment
-      ? departmentName(currentDepartment)
-      : "ยังไม่ได้เลือกฝ่าย";
-
-    html += `
-      <div class="admin-student">
-        <div class="student-name">${index + 1}. ${name}</div>
-        <div class="student-status">ปัจจุบัน: ${status}</div>
-        <div class="admin-actions">
-          <select id="admin-select-${id}">
-            ${options}
-          </select>
-          <button class="save-btn" data-student="${id}">บันทึก</button>
-        </div>
-      </div>
-    `;
-  });
-
-  adminStats.innerHTML = `
-    <strong>ภาพรวมรายชื่อ</strong><br>
-    นักเรียนทั้งหมด ${students.length} คน<br>
-    เลือกฝ่ายแล้ว ${assignedCount} คน<br>
-    ยังไม่ได้เลือก ${students.length - assignedCount} คน
-  `;
-
-  adminStudents.innerHTML = html || "ไม่พบรายชื่อที่ค้นหา";
-
-  adminStudents.querySelectorAll(".save-btn").forEach(button => {
-    button.addEventListener("click", () => {
-      const studentId = button.dataset.student;
-      const select = document.getElementById("admin-select-" + studentId);
-      saveAdminAssignment(studentId, select.value, button);
-    });
-  });
+ onSnapshot(collection(db,"assignments"),snapshot=>{
+  assignments={};
+  snapshot.forEach(item=>assignments[item.id]=item.data());
+  renderStudentOptions();
+  renderAdmin();
+ },error=>{
+  console.error("Assignments error:",error);
+  showNotice("โหลดข้อมูลรายชื่อนักเรียนไม่สำเร็จ: "+error.message,"error");
+ });
 }
 
-/* ADMIN CHANGE DEPARTMENT */
-async function saveAdminAssignment(studentId, targetId, button) {
-  const index = studentIds.indexOf(studentId);
-  const studentName = students[index];
-
-  if (index < 0) return;
-
-  button.disabled = true;
-  showAdminMessage("กำลังบันทึกการเปลี่ยนแปลง...");
-
-  try {
-    await runTransaction(db, async transaction => {
-      const assignmentRef = doc(db, "assignments", studentId);
-      const assignmentSnap = await transaction.get(assignmentRef);
-
-      const oldId = assignmentSnap.exists()
-        ? assignmentSnap.data().departmentId || ""
-        : "";
-
-      if (oldId === targetId) return;
-
-      let oldRef = null;
-      let oldSnap = null;
-      let newRef = null;
-      let newSnap = null;
-
-      if (oldId) {
-        oldRef = doc(db, "departments", oldId);
-        oldSnap = await transaction.get(oldRef);
-
-        if (!oldSnap.exists()) {
-          throw new Error("ไม่พบข้อมูลฝ่ายเดิม");
-        }
-      }
-
-      if (targetId) {
-        newRef = doc(db, "departments", targetId);
-        newSnap = await transaction.get(newRef);
-
-        if (!newSnap.exists()) {
-          throw new Error("ไม่พบข้อมูลฝ่ายใหม่");
-        }
-      }
-
-      if (targetId && newSnap) {
-        const newData = newSnap.data();
-        const newIds = newData.memberIds || [];
-
-        if (!newIds.includes(studentId) &&
-            newIds.length >= newData.capacity) {
-          throw new Error("ฝ่ายที่เลือกเต็มแล้ว");
-        }
-      }
-
-      if (oldId && oldSnap) {
-        const oldData = oldSnap.data();
-        const oldIds = oldData.memberIds || [];
-        const oldNames = oldData.memberNames || [];
-
-        const remainingIds = oldIds.filter(id => id !== studentId);
-        const remainingNames = oldNames.filter((name, i) =>
-          oldIds[i] !== studentId
-        );
-
-        transaction.update(oldRef, {
-          memberIds: remainingIds,
-          memberNames: remainingNames,
-          count: remainingIds.length
-        });
-      }
-
-      if (targetId && newSnap) {
-        const newData = newSnap.data();
-        const newIds = newData.memberIds || [];
-        const newNames = newData.memberNames || [];
-
-        if (!newIds.includes(studentId)) {
-          transaction.update(newRef, {
-            memberIds: [...newIds, studentId],
-            memberNames: [...newNames, studentName],
-            count: newIds.length + 1
-          });
-        }
-
-        transaction.set(assignmentRef, {
-          name: studentName,
-          departmentId: targetId
-        });
-      } else {
-        transaction.delete(assignmentRef);
-      }
-    });
-
-    showAdminMessage("บันทึกการเปลี่ยนแปลงสำเร็จแล้ว ♡", "success");
-
-  } catch (error) {
-    console.error(error);
-    showAdminMessage(error.message || "บันทึกไม่สำเร็จ", "error");
-  } finally {
-    button.disabled = false;
-  }
+async function startApp(){
+ try{
+  if(!auth.currentUser)await signInAnonymously(auth);
+  startListeners();
+ }catch(error){
+  console.error(error);
+  showNotice("เชื่อมต่อระบบไม่สำเร็จ กรุณาตรวจสอบ Firebase Authentication และ Firestore Rules","error");
+ }
 }
-
-/* ADMIN SEARCH */
-document.getElementById("adminSearch").addEventListener("input", renderAdmin);
-
-/* AUTH STATE */
-onAuthStateChanged(auth, user => {
-  isAdmin = !!user && user.uid === ADMIN_UID;
-
-  adminLogin.style.display = isAdmin ? "none" : "block";
-  adminPanel.style.display = isAdmin ? "block" : "none";
-
-  if (isAdmin) {
-    renderAdmin();
-  }
-});
-
-/* FIRESTORE LISTENERS */
-function startListeners() {
-  onSnapshot(collection(db, "departments"), snapshot => {
-    departments = {};
-
-    snapshot.forEach(item => {
-      departments[item.id] = item.data();
-    });
-
-    renderDepartments();
-    renderStudentOptions();
-    renderAdmin();
-
-  }, error => {
-    console.error("Departments error:", error);
-    document.getElementById("departments").textContent =
-      "โหลดข้อมูลแต่ละฝ่ายไม่สำเร็จ: " + error.message;
-  });
-
-  onSnapshot(collection(db, "assignments"), snapshot => {
-    assignments = {};
-
-    snapshot.forEach(item => {
-      assignments[item.id] = item.data();
-    });
-
-    renderStudentOptions();
-    renderAdmin();
-
-  }, error => {
-    console.error("Assignments error:", error);
-    showNotice("โหลดข้อมูลรายชื่อนักเรียนไม่สำเร็จ: " + error.message, "error");
-  });
-}
-
-/* START */
-async function startApp() {
-  try {
-    if (!auth.currentUser) {
-      await signInAnonymously(auth);
-    }
-
-    startListeners();
-
-  } catch (error) {
-    console.error(error);
-    showNotice(
-      "เชื่อมต่อระบบไม่สำเร็จ กรุณาตรวจสอบ Firebase Authentication และ Firestore Rules",
-      "error"
-    );
-  }
-}
-
 startApp();
 </script>
 </body>
