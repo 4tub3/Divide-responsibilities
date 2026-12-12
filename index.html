@@ -7,43 +7,40 @@
 <title>Christmas Booth | M.4/3</title>
 <link href="https://fonts.googleapis.com/css2?family=Itim&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root {
-  --green:#245b43;
-  --green2:#397657;
-  --red:#b94343;
-  --cream:#fffaf0;
-  --ink:#35463b;
+:root{
+ --green:#245b43;--green2:#397657;--red:#b94343;
+ --cream:#fffaf0;--ink:#35463b;
 }
 *{box-sizing:border-box}
 body{
-  margin:0;padding:20px 14px 50px;
-  font-family:'Prompt',sans-serif;color:var(--ink);
-  background:radial-gradient(circle at 10% 5%,#e9f2df 0,transparent 28%),
-  radial-gradient(circle at 90% 20%,#f8e8df 0,transparent 25%),var(--cream);
+ margin:0;padding:20px 14px 50px;
+ font-family:'Prompt',sans-serif;color:var(--ink);
+ background:radial-gradient(circle at 10% 5%,#e9f2df 0,transparent 28%),
+ radial-gradient(circle at 90% 20%,#f8e8df 0,transparent 25%),var(--cream);
 }
 .container{max-width:900px;margin:auto}
 header{
-  text-align:center;padding:28px 16px;background:var(--green);
-  color:white;border-radius:25px;border:4px solid #e5c879;
-  box-shadow:0 7px 0 #d8c69a
+ text-align:center;padding:28px 16px;background:var(--green);
+ color:white;border-radius:25px;border:4px solid #e5c879;
+ box-shadow:0 7px 0 #d8c69a
 }
 header h1{font-family:'Itim',cursive;font-size:clamp(30px,7vw,48px);margin:0 0 5px}
 header p{margin:5px 0;font-size:14px}
 .decoration{font-size:25px;letter-spacing:8px;margin-bottom:8px}
 .panel{
-  background:white;border:2px solid #e9e1ce;border-radius:20px;
-  padding:20px;margin-top:20px;box-shadow:0 4px 12px #344b3810
+ background:white;border:2px solid #e9e1ce;border-radius:20px;
+ padding:20px;margin-top:20px;box-shadow:0 4px 12px #344b3810
 }
 h2{font-family:'Itim',cursive;color:var(--green);font-size:26px;margin:0 0 14px}
 label{display:block;font-size:14px;font-weight:500;margin:12px 0 6px}
 input,select{
-  width:100%;padding:12px;border:1.5px solid #d9d9ce;
-  border-radius:12px;background:#fffefa;color:var(--ink);
-  font-family:'Prompt',sans-serif;font-size:14px
+ width:100%;padding:12px;border:1.5px solid #d9d9ce;
+ border-radius:12px;background:#fffefa;color:var(--ink);
+ font-family:'Prompt',sans-serif;font-size:14px
 }
 button{
-  border:0;border-radius:12px;padding:11px 16px;
-  font-family:'Prompt',sans-serif;font-size:14px;cursor:pointer
+ border:0;border-radius:12px;padding:11px 16px;
+ font-family:'Prompt',sans-serif;font-size:14px;cursor:pointer
 }
 button:disabled{opacity:.45;cursor:not-allowed}
 .main{background:var(--green);color:white;width:100%;margin-top:14px;font-weight:600}
@@ -51,7 +48,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .success{color:#26734c}.error{color:#bd3d3d}
 .department-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:13px}
 .department{border:1.5px solid #e7dfcc;border-radius:17px;padding:15px;background:#fffefa}
-.department.full{background:#f6f2ec;opacity:.75}
+.department.full{background:#f6f2ec;opacity:.85}
 .department h3{color:var(--green);font-size:16px;margin:0 0 7px}
 .department p{font-size:12px;line-height:1.7;margin:7px 0}
 .capacity{font-weight:600;color:var(--red);font-size:13px}
@@ -61,6 +58,28 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .summary-item{padding:13px;border-radius:13px;background:#f5f4e9;text-align:center}
 .summary-item strong{display:block;font-size:23px;color:var(--green)}
 .summary-item span{font-size:12px}
+.member-toggle{
+ width:100%;margin-top:12px;background:#edf4eb;color:var(--green);
+ font-weight:600;border:1px solid #dce8d9
+}
+.member-list{
+ background:#f8f8f1;border-radius:12px;padding:10px 13px;
+ margin-top:9px;font-size:13px;line-height:2
+}
+.member-list ul{margin:0;padding-left:22px}
+.member-empty{color:#888;font-size:12px}
+.table-wrap{overflow-x:auto}
+.student-table{width:100%;border-collapse:collapse;font-size:13px;min-width:320px}
+.student-table th,.student-table td{
+ padding:10px 8px;border-bottom:1px solid #eee8dc;text-align:left
+}
+.student-table th{background:#f5f4e9;color:var(--green);font-weight:600}
+.student-table tr:last-child td{border-bottom:0}
+.status-pill{
+ display:inline-block;border-radius:20px;padding:4px 9px;
+ background:#e9f3e8;color:#286342;font-size:11px
+}
+.status-empty{background:#f5eee5;color:#99713e}
 .admin-student{display:grid;gap:8px;border-bottom:1px solid #eee8dc;padding:12px 0}
 .student-name{font-size:14px;font-weight:500}
 .student-status{color:#777;font-size:12px}
@@ -81,57 +100,73 @@ footer{text-align:center;margin-top:25px;color:#888;font-size:12px}
 <div class="container">
 
 <header>
-  <div class="decoration">🎄 ✦ ❄️ ✦ 🎄</div>
-  <h1>Christmas Booth</h1>
-  <p>แบ่งหน้าที่จัดซุ้มขายอาหารเทศกาลวันคริสต์มาส</p>
-  <p>M.4/3 ♡ Merry Christmas</p>
+ <div class="decoration">🎄 ✦ ❄️ ✦ 🎄</div>
+ <h1>Christmas Booth</h1>
+ <p>แบ่งหน้าที่จัดซุ้มขายอาหารเทศกาลวันคริสต์มาส</p>
+ <p>M.4/3 ♡ Merry Christmas</p>
 </header>
 
 <section class="panel">
-  <h2>🎅 เลือกฝ่ายที่อยากทำ</h2>
-  <p class="small">เลือกชื่อของตัวเองและเลือกฝ่ายที่สนใจได้คนละ 1 ฝ่าย หากเลือกแล้วจะไม่สามารถเลือกซ้ำได้</p>
-  <label for="student">ชื่อ - นามสกุล</label>
-  <select id="student"><option value="">กำลังโหลดรายชื่อ...</option></select>
-  <label for="department">เลือกฝ่าย</label>
-  <select id="department"><option value="">เลือกฝ่ายที่ต้องการ</option></select>
-  <button class="main" id="submit">ยืนยันการเลือกฝ่าย</button>
-  <div id="notice" class="notice"></div>
+ <h2>🎅 เลือกฝ่ายที่อยากทำ</h2>
+ <p class="small">เลือกชื่อของตัวเองและเลือกฝ่ายที่สนใจได้คนละ 1 ฝ่าย หากเลือกแล้วจะไม่สามารถเลือกซ้ำได้</p>
+ <label for="student">ชื่อ - นามสกุล</label>
+ <select id="student"><option value="">กำลังโหลดรายชื่อ...</option></select>
+ <label for="department">เลือกฝ่าย</label>
+ <select id="department"><option value="">เลือกฝ่ายที่ต้องการ</option></select>
+ <button class="main" id="submit">ยืนยันการเลือกฝ่าย</button>
+ <div id="notice" class="notice"></div>
 </section>
 
 <section class="panel">
-  <h2>🎁 ฝ่ายต่าง ๆ ของเรา</h2>
-  <div id="departments" class="department-grid">กำลังโหลดข้อมูลฝ่าย...</div>
+ <h2>🎁 ฝ่ายต่าง ๆ ของเรา</h2>
+ <p class="small">กดปุ่มใต้แต่ละฝ่ายเพื่อดูว่าใครเลือกฝ่ายนั้นไปแล้วบ้าง</p>
+ <div id="departments" class="department-grid">กำลังโหลดข้อมูลฝ่าย...</div>
 </section>
 
 <section class="panel">
-  <h2>⭐ ภาพรวมการแบ่งฝ่าย</h2>
-  <div id="summary" class="summary">กำลังโหลด...</div>
-  <div id="total" class="small" style="margin-top:12px"></div>
+ <h2>📋 รายชื่อนักเรียนทั้งหมด</h2>
+ <p class="small">ตรวจสอบได้ว่าแต่ละคนเลือกฝ่ายไหนแล้ว ข้อมูลอัปเดตอัตโนมัติ</p>
+ <label for="publicSearch">ค้นหาชื่อนักเรียน</label>
+ <input id="publicSearch" type="search" placeholder="พิมพ์ชื่อที่ต้องการค้นหา...">
+ <div class="table-wrap" style="margin-top:12px">
+  <table class="student-table">
+   <thead><tr><th>ลำดับ</th><th>ชื่อ - นามสกุล</th><th>ฝ่ายที่เลือก</th></tr></thead>
+   <tbody id="publicStudentList">
+    <tr><td colspan="3">กำลังโหลดรายชื่อ...</td></tr>
+   </tbody>
+  </table>
+ </div>
 </section>
 
 <section class="panel">
-  <h2>🔐 สำหรับแอดมิน</h2>
-  <div id="adminLogin">
-    <p class="small">เข้าสู่ระบบเพื่อดูรายชื่อทุกคนและจัดการการแบ่งฝ่าย</p>
-    <label for="adminEmail">อีเมลแอดมิน</label>
-    <input id="adminEmail" type="email" placeholder="กรอกอีเมลแอดมิน">
-    <label for="adminPassword">รหัสผ่าน</label>
-    <input id="adminPassword" type="password" placeholder="กรอกรหัสผ่าน">
-    <button class="main" id="adminLoginButton">เข้าสู่ระบบแอดมิน</button>
+ <h2>⭐ ภาพรวมการแบ่งฝ่าย</h2>
+ <div id="summary" class="summary">กำลังโหลด...</div>
+ <div id="total" class="small" style="margin-top:12px"></div>
+</section>
+
+<section class="panel">
+ <h2>🔐 สำหรับแอดมิน</h2>
+ <div id="adminLogin">
+  <p class="small">เข้าสู่ระบบเพื่อดูรายชื่อทุกคนและจัดการการแบ่งฝ่าย</p>
+  <label for="adminEmail">อีเมลแอดมิน</label>
+  <input id="adminEmail" type="email" placeholder="กรอกอีเมลแอดมิน">
+  <label for="adminPassword">รหัสผ่าน</label>
+  <input id="adminPassword" type="password" placeholder="กรอกรหัสผ่าน">
+  <button class="main" id="adminLoginButton">เข้าสู่ระบบแอดมิน</button>
+ </div>
+ <div id="adminPanel" style="display:none">
+  <p class="success">เข้าสู่ระบบแอดมินแล้ว ♡</p>
+  <button class="logout-btn" id="adminLogoutButton">ออกจากระบบ</button>
+  <div class="rule">
+   <strong>จัดการรายชื่อนักเรียน</strong>
+   <p class="small">สามารถเปลี่ยนฝ่ายหรือเลือก “ยังไม่ได้เลือกฝ่าย” แล้วกดบันทึกได้</p>
   </div>
-  <div id="adminPanel" style="display:none">
-    <p class="success">เข้าสู่ระบบแอดมินแล้ว ♡</p>
-    <button class="logout-btn" id="adminLogoutButton">ออกจากระบบ</button>
-    <div class="rule">
-      <strong>จัดการรายชื่อนักเรียน</strong>
-      <p class="small">สามารถเปลี่ยนฝ่ายหรือเลือก “ยังไม่ได้เลือกฝ่าย” แล้วกดบันทึกได้</p>
-    </div>
-    <label for="adminSearch">ค้นหาชื่อนักเรียน</label>
-    <input id="adminSearch" type="search" placeholder="พิมพ์ชื่อเพื่อค้นหา...">
-    <div id="adminStats" class="rule"></div>
-    <div id="adminStudents"></div>
-  </div>
-  <div id="adminMessage" class="notice"></div>
+  <label for="adminSearch">ค้นหาชื่อนักเรียน</label>
+  <input id="adminSearch" type="search" placeholder="พิมพ์ชื่อเพื่อค้นหา...">
+  <div id="adminStats" class="rule"></div>
+  <div id="adminStudents"></div>
+ </div>
+ <div id="adminMessage" class="notice"></div>
 </section>
 
 <footer>Made with ♡ by M.4/3 | Christmas Booth 2026</footer>
@@ -283,6 +318,13 @@ function departmentName(id){
 function getAssignedDepartment(id){
  return assignments[id]?.departmentId||"";
 }
+function getMembers(departmentId){
+ return students.map((name,index)=>({
+  id:studentIds[index],
+  name,
+  departmentId:getAssignedDepartment(studentIds[index])
+ })).filter(student=>student.departmentId===departmentId);
+}
 
 function renderStudentOptions(){
  studentSelect.innerHTML='<option value="">เลือกชื่อของตัวเอง</option>';
@@ -325,28 +367,36 @@ function renderDepartments(){
   const info=departmentInfo[id];
   const data=departments[id];
   if(!data)return;
+
+  const members=getMembers(id);
   const count=(data.memberIds||[]).length;
   const percent=Math.min(100,count/info.capacity*100);
   const full=count>=info.capacity;
+
   const card=document.createElement("div");
   card.className="department"+(full?" full":"");
+
   const title=document.createElement("h3");
   title.textContent=(full?"🔒 ":"🎄 ")+info.name;
   card.appendChild(title);
+
   const capacity=document.createElement("div");
   capacity.className="capacity";
   capacity.textContent=full?"เต็มแล้ว "+count+"/"+info.capacity+" คน":
    "ว่าง "+(info.capacity-count)+" ที่ ("+count+"/"+info.capacity+")";
   card.appendChild(capacity);
+
   const progress=document.createElement("div");
   progress.className="progress";
   const bar=document.createElement("span");
   bar.style.width=percent+"%";
   progress.appendChild(bar);
   card.appendChild(progress);
+
   const dutyTitle=document.createElement("p");
   dutyTitle.innerHTML="<strong>หน้าที่รับผิดชอบ</strong>";
   card.appendChild(dutyTitle);
+
   const list=document.createElement("ul");
   list.style.paddingLeft="19px";
   list.style.margin="5px 0";
@@ -358,11 +408,92 @@ function renderDepartments(){
    list.appendChild(li);
   });
   card.appendChild(list);
+
+  // ปุ่มเปิดดูสมาชิกของฝ่าย
+  const toggle=document.createElement("button");
+  toggle.className="member-toggle";
+  toggle.type="button";
+  toggle.textContent="👥 ดูรายชื่อสมาชิก ("+members.length+" คน)";
+  toggle.addEventListener("click",()=>{
+   const detail=card.querySelector(".member-list");
+   const isHidden=detail.style.display==="none";
+   detail.style.display=isHidden?"block":"none";
+   toggle.textContent=(isHidden?"🙈 ซ่อนรายชื่อสมาชิก":"👥 ดูรายชื่อสมาชิก")+
+    " ("+members.length+" คน)";
+  });
+  card.appendChild(toggle);
+
+  const memberBox=document.createElement("div");
+  memberBox.className="member-list";
+  memberBox.style.display="none";
+
+  if(members.length){
+   const memberList=document.createElement("ul");
+   members.forEach(member=>{
+    const li=document.createElement("li");
+    li.textContent=member.name;
+    memberList.appendChild(li);
+   });
+   memberBox.appendChild(memberList);
+  }else{
+   const empty=document.createElement("div");
+   empty.className="member-empty";
+   empty.textContent="ยังไม่มีใครเลือกฝ่ายนี้";
+   memberBox.appendChild(empty);
+  }
+  card.appendChild(memberBox);
   container.appendChild(card);
  });
+
  renderDepartmentOptions();
  renderSummary();
 }
+
+function renderPublicStudentList(){
+ const tbody=document.getElementById("publicStudentList");
+ const search=document.getElementById("publicSearch").value.trim().toLowerCase();
+ tbody.innerHTML="";
+
+ students.forEach((name,index)=>{
+  if(!name.toLowerCase().includes(search))return;
+
+  const id=studentIds[index];
+  const departmentId=getAssignedDepartment(id);
+  const tr=document.createElement("tr");
+
+  const numberCell=document.createElement("td");
+  numberCell.textContent=index+1;
+
+  const nameCell=document.createElement("td");
+  nameCell.textContent=name;
+
+  const departmentCell=document.createElement("td");
+  const status=document.createElement("span");
+
+  if(departmentId){
+   status.className="status-pill";
+   status.textContent=departmentName(departmentId);
+  }else{
+   status.className="status-pill status-empty";
+   status.textContent="ยังไม่ได้เลือกฝ่าย";
+  }
+
+  departmentCell.appendChild(status);
+  tr.append(numberCell,nameCell,departmentCell);
+  tbody.appendChild(tr);
+ });
+
+ if(!tbody.children.length){
+  const tr=document.createElement("tr");
+  const td=document.createElement("td");
+  td.colSpan=3;
+  td.textContent="ไม่พบรายชื่อที่ค้นหา";
+  tr.appendChild(td);
+  tbody.appendChild(tr);
+ }
+}
+
+document.getElementById("publicSearch").addEventListener("input",renderPublicStudentList);
 
 function renderSummary(){
  let totalAssigned=0,totalCapacity=0;
@@ -594,6 +725,8 @@ function startListeners(){
   assignments={};
   snapshot.forEach(item=>assignments[item.id]=item.data());
   renderStudentOptions();
+  renderDepartments();
+  renderPublicStudentList();
   renderAdmin();
  },error=>{
   console.error("Assignments error:",error);
